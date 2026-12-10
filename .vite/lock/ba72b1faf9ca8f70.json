@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/home/ditsdev333/Videos/Projects/Tushar Git/Smart-Hostel-Management",
+  "configFile": null,
+  "mode": "development",
+  "pid": 94062,
+  "startTime": "linux:1796724816:7338700",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
