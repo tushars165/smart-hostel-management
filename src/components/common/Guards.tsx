@@ -25,9 +25,10 @@ export function RequireWorkspace() {
   return <Outlet />;
 }
 
-export function RequirePermission({ permission, children }: { permission: string; children: ReactNode }) {
+export function RequirePermission({ permission, children }: { permission: string | string[]; children: ReactNode }) {
   const { can } = useWorkspace();
-  if (!can(permission)) {
+  const allowed = Array.isArray(permission) ? permission.some((p) => can(p)) : can(permission);
+  if (!allowed) {
     return <EmptyState icon={Lock} title="You don't have access to this page" description="Ask an organization owner or admin if you need it." />;
   }
   return <>{children}</>;

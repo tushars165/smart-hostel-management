@@ -99,13 +99,44 @@ export interface ResidentFinance {
   deposit: { required: number; collected: number; status: DepositStatus } | null;
 }
 
+export interface GuardianDueInvoice {
+  id: string;
+  invoice_number: string;
+  status: InvoiceStatus;
+  issue_date: string | null;
+  due_date: string;
+  subtotal: number;
+  discount_total: number;
+  tax_total: number;
+  late_fee_total: number;
+  total: number;
+  amount_paid: number;
+  balance: number;
+  days_overdue: number;
+  escalation: Escalation;
+  last_reminder_at: string | null;
+  reminder_count: number;
+  items: { description: string; kind: FeeKind; amount: number }[];
+}
+
 export interface GuardianFinance {
   resident_id: string;
+  organization_id?: string;
   full_name: string;
+  hostel_name?: string | null;
   outstanding: number;
   overdue: number;
+  late_fees_due?: number;
+  late_fees_all_time?: number;
+  overdue_invoices_count?: number;
+  days_overdue?: number;
+  is_defaulter?: boolean;
+  escalation?: Escalation;
+  last_reminder_at?: string | null;
+  reminder_count?: number;
   next_due_date: string | null;
-  last_payment: { amount: number; paid_on: string } | null;
+  last_payment: { amount: number; paid_on: string; receipt_number?: string } | null;
+  due_invoices?: GuardianDueInvoice[];
 }
 
 /** One line on the invoice form; strings because they come from inputs. */

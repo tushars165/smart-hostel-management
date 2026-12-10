@@ -39,6 +39,10 @@ export function AppShell() {
             <Outlet />
           </Suspense>
         </main>
+        <footer className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border/70 bg-white/60 px-6 py-3 text-xs text-muted-foreground">
+          <span>{new Date().getFullYear()} © HostelHub</span>
+          <span>Multi-Tenant Hostel Management Platform</span>
+        </footer>
       </SidebarInset>
     </SidebarProvider>
     </BranchProvider>

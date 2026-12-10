@@ -412,7 +412,7 @@ export function ReminderDialog({ open, onOpenChange, invoice }: OpenProps & { in
         <DialogHeader>
           <DialogTitle>Log a reminder</DialogTitle>
           <DialogDescription>
-            Record that you reminded the resident about {invoice.invoice_number}. HostelHub doesn't send SMS, WhatsApp or email yet; that arrives with notifications in phase 8.
+            Record a manual reminder sent to the resident about {invoice.invoice_number}. Automated reminders also run through Notifications & Automation.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4">

@@ -4,37 +4,37 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.75rem;
-  --background: #f5f7fb;
-  --foreground: #0f172a;
+  --radius: 0.625rem;
+  --background: #f1f4f9;
+  --foreground: #1e293b;
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #1e293b;
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
-  --primary: #2563eb;
+  --popover-foreground: #1e293b;
+  --primary: #5b6be1;
   --primary-foreground: #ffffff;
-  --secondary: #eef2f7;
-  --secondary-foreground: #0f172a;
-  --muted: #eef2f7;
-  --muted-foreground: #64748b;
-  --accent: #eef2f7;
-  --accent-foreground: #0f172a;
-  --destructive: #dc2626;
+  --secondary: #f4f6fa;
+  --secondary-foreground: #1e293b;
+  --muted: #f4f6fa;
+  --muted-foreground: #6c758d;
+  --accent: #eef1fd;
+  --accent-foreground: #3b47a8;
+  --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --success: #16a34a;
-  --warning: #ea580c;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #2563eb;
-  /* Deep navy sidebar */
-  --sidebar: #0b1733;
-  --sidebar-foreground: #c7d2e5;
-  --sidebar-primary: #3b82f6;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --border: #e6ebf2;
+  --input: #e6ebf2;
+  --ring: #5b6be1;
+  /* Paces muted royal-indigo sidebar */
+  --sidebar: #3d4476;
+  --sidebar-foreground: #cfd6f0;
+  --sidebar-primary: #818cf8;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #15264d;
+  --sidebar-accent: rgba(255, 255, 255, 0.12);
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #1c2d55;
-  --sidebar-ring: #3b82f6;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #818cf8;
 }
 
 @theme inline {
@@ -77,6 +77,17 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   body { @apply bg-background text-foreground font-sans antialiased; }
+}
+
+/* Linear gradient surface for the HostelHub sidebar (Sector Theme aware) */
+[data-sidebar="sidebar"] {
+  background-color: var(--sidebar);
+  background-image: var(--sidebar-gradient, linear-gradient(180deg, #394072 0%, #444c82 55%, #51598f 100%));
+}
+
+/* Linear gradient surface for the sticky admin topbar (Sector Theme aware) */
+.admin-header-gradient {
+  background-image: var(--header-gradient, linear-gradient(90deg, #ffffff 0%, #fafbff 60%, #f1f4ff 100%));
 }
 
 /* Thin, unobtrusive scrollbar for the dark sidebar */

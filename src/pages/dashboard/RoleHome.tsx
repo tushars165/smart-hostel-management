@@ -1,32 +1,19 @@
 import { Link } from "react-router-dom";
-import { AlertTriangle, BedDouble, Building2, ClipboardList, CreditCard, FileText, Layers, Receipt, ShieldCheck, Users, UsersRound, Wallet } from "lucide-react";
+import { Activity, AlertTriangle, BarChart3, BedDouble, Building2, CalendarClock, ClipboardCheck, ClipboardList, CreditCard, DoorOpen, FileText, Gavel, Layers, Megaphone, Package, Receipt, ScrollText, Soup, Sparkles, UserCheck, UserCog, Users, UsersRound, UtensilsCrossed, Wallet, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/common/PageHeader";
-import { EmptyState } from "@/components/common/States";
-import type { RoleKey } from "@/lib/app-types";
-import { CURRENT_PHASE } from "@/lib/navigation";
 import { useOrg, useWorkspace } from "@/providers/WorkspaceProvider";
 import { useBranch } from "@/providers/BranchProvider";
 import { BranchOccupancyCard } from "./BranchOccupancyCard";
 import { FinanceDashboardSection } from "@/pages/finance/FinanceSnapshot";
-
-// What each role's dashboard will show, and the phase that delivers it.
-const ROLE_WORKSPACE: Partial<Record<RoleKey, { what: string; phase: number }>> = {
-  accountant: { what: "Monthly billing, collections, outstanding rent, overdue invoices and defaulters", phase: 4 },
-  hostel_admin: { what: "Branch rooms, beds, residents, rent and reports", phase: 2 },
-  warden: { what: "Residents inside/outside, pending approvals, late returns and violations", phase: 5 },
-  security_guard: { what: "Live inside/outside list, QR scanning, outpasses and visitors", phase: 5 },
-  kitchen_manager: { what: "Daily menus, meal counts and inventory", phase: 7 },
-  maintenance_staff: { what: "Your assigned maintenance requests", phase: 7 },
-  resident: { what: "Your room, rent, leave requests, menu and complaints", phase: 3 },
-  guardian: { what: "Linked residents, attendance, leave approvals and rent status", phase: 3 },
-};
+import { SecurityDashboardSection, WardenDashboardSection } from "./WardenSecurityDashboards";
+import { KitchenDashboardSection, MaintenanceDashboardSection } from "./KitchenMaintenanceDashboards";
 
 export default function RoleHome() {
   const org = useOrg();
-  const { context, can } = useWorkspace();
+  const { context, can, hasRole } = useWorkspace();
   const { hostel, hostels } = useBranch();
   const branchName = (id: string | null) => hostels.find((h) => h.id === id)?.name;
   const links = [
@@ -36,11 +23,26 @@ export default function RoleHome() {
     { to: "/allocations", label: "Bed allocation", icon: ClipboardList, perm: "allocations.manage" },
     { to: "/residents", label: "Residents", icon: Users, perm: "residents.view" },
     { to: "/guardians", label: "Guardians", icon: UsersRound, perm: "guardians.manage" },
+    { to: "/attendance", label: "Attendance & QR", icon: UserCheck, perm: "attendance.view" },
+    { to: "/presence", label: "Live inside / outside", icon: Activity, perm: "attendance.view" },
+    { to: "/leave", label: "Leave & outpass", icon: DoorOpen, perm: "leave.approve" },
+    { to: "/visitors", label: "Visitors", icon: CalendarClock, perm: "visitors.manage" },
+    { to: "/kitchen", label: "Kitchen & mess", icon: UtensilsCrossed, perm: "kitchen.manage" },
+    { to: "/menu", label: "Food menu", icon: Soup, perm: "kitchen.manage" },
+    { to: "/inventory", label: "Inventory", icon: Package, perm: "inventory.manage" },
+    { to: "/facilities", label: "Facilities & amenities", icon: Sparkles, perm: "hostels.manage" },
+    { to: "/maintenance", label: "Maintenance", icon: Wrench, perm: "maintenance.view" },
+    { to: "/staff", label: "Staff management", icon: UserCog, perm: "staff.manage" },
+    { to: "/rules", label: "Hostel rules", icon: ScrollText, perm: "rules.manage" },
+    { to: "/violations", label: "Rule violations", icon: ClipboardCheck, perm: "violations.view" },
+    { to: "/discipline", label: "Disciplinary actions", icon: Gavel, perm: "discipline.manage" },
+    { to: "/announcements", label: "Announcements", icon: Megaphone, perm: "announcements.manage" },
     { to: "/finance", label: "Rent management", icon: Wallet, perm: "finance.view" },
     { to: "/invoices", label: "Invoices", icon: FileText, perm: "finance.view" },
     { to: "/payments", label: "Payments", icon: CreditCard, perm: "finance.view" },
     { to: "/defaulters", label: "Defaulters", icon: AlertTriangle, perm: "finance.view" },
     { to: "/expenses", label: "Expenses", icon: Receipt, perm: "expenses.manage" },
+    { to: "/reports", label: "Reports & analytics", icon: BarChart3, perm: "reports.view" },
   ].filter((l) => can(l.perm));
   const firstName = context?.profile?.full_name?.split(" ")[0];
 
@@ -65,17 +67,12 @@ export default function RoleHome() {
               {links.map((l) => <Button key={l.to} variant="outline" size="sm" asChild><Link to={l.to}><l.icon className="size-4" />{l.label}</Link></Button>)}
             </div>
           )}
-          <div className="space-y-3">
-            {org.roles.filter((r, i, all) => all.findIndex((x) => x.key === r.key) === i).map((r) => {
-              const w = ROLE_WORKSPACE[r.key];
-              return w && w.phase > CURRENT_PHASE ? (
-                <EmptyState key={r.key} icon={ShieldCheck} title={`${r.name} workspace`}
-                  description={`${w.what}. This workspace is delivered in phase ${w.phase}; your account and role are already set up.`} />
-              ) : null;
-            })}
-          </div>
         </CardContent>
       </Card>
+      {hasRole("warden", "hostel_admin") && <WardenDashboardSection hostelId={hostel?.id ?? null} />}
+      {hasRole("security_guard") && !hasRole("warden", "hostel_admin") && <SecurityDashboardSection hostelId={hostel?.id ?? null} />}
+      {hasRole("kitchen_manager") && <KitchenDashboardSection hostelId={hostel?.id ?? null} />}
+      {hasRole("maintenance_staff") && <MaintenanceDashboardSection hostelId={hostel?.id ?? null} />}
       {can("finance.view") && <FinanceDashboardSection hostelId={hostel?.id ?? null} />}
       {can("rooms.view") && <BranchOccupancyCard orgId={org.id} className="mt-6" />}
     </>

@@ -30,6 +30,8 @@ import { useRefreshAllocations } from "@/hooks/use-allocation-data";
 import { useBranch } from "@/providers/BranchProvider";
 import { useOrg, useWorkspace } from "@/providers/WorkspaceProvider";
 import { ResidentFinanceTab } from "@/pages/finance/ResidentFinanceTab";
+import { ResidentAttendanceTab } from "./ResidentAttendanceTab";
+import { ResidentComplianceTab } from "./ResidentComplianceTab";
 import {
   AgreementDialog, DocumentUploadDialog, EditResidentDialog, EmergencyContactDialog, GuardianDialog, PortalInviteDialog,
   StatusDialog, VerifyGuardianDialog, agreementPeriod, type EmergencyContact, type GuardianLink,
@@ -48,6 +50,8 @@ export default function ResidentProfile() {
   const canDocs = can("documents.view");
   const canAlloc = can("allocations.manage");
   const canFinance = can("finance.view");
+  const canAttendance = can("attendance.view") || can("leave.approve");
+  const canCompliance = can("violations.view") || can("discipline.manage");
 
   const [dialog, setDialog] = useState<null | "edit" | "status" | "upload" | "allocate" | "end" | "transfer">(null);
   const [contact, setContact] = useState<EmergencyContact | null | undefined>(undefined);
@@ -209,6 +213,8 @@ export default function ResidentProfile() {
           <TabsTrigger value="guardians">Guardians <Badge variant="secondary" className="ml-1.5">{d?.links.length ?? 0}</Badge></TabsTrigger>
           {canDocs && <TabsTrigger value="documents">Documents <Badge variant="secondary" className="ml-1.5">{docs.data?.length ?? 0}</Badge></TabsTrigger>}
           {canFinance && <TabsTrigger value="finance">Finance</TabsTrigger>}
+          {canAttendance && <TabsTrigger value="attendance">Attendance & Leave</TabsTrigger>}
+          {canCompliance && <TabsTrigger value="compliance">Compliance</TabsTrigger>}
           <TabsTrigger value="history">History</TabsTrigger>
         </TabsList>
 
@@ -432,6 +438,18 @@ export default function ResidentProfile() {
         {canFinance && (
           <TabsContent value="finance">
             <ResidentFinanceTab residentId={r.id} hostelId={r.hostel_id} residentLeft={r.status === "left"} />
+          </TabsContent>
+        )}
+
+        {canAttendance && (
+          <TabsContent value="attendance">
+            <ResidentAttendanceTab residentId={r.id} residentStatus={r.status} />
+          </TabsContent>
+        )}
+
+        {canCompliance && (
+          <TabsContent value="compliance">
+            <ResidentComplianceTab residentId={r.id} />
           </TabsContent>
         )}
 

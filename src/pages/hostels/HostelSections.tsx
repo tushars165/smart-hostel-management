@@ -233,7 +233,7 @@ export function HostelFacilities({ hostel, canManage }: SectionProps) {
     <Card>
       <CardHeader>
         <CardTitle>Facilities</CardTitle>
-        <CardDescription>What this branch offers. Facility maintenance schedules arrive with the operations module (phase 7).</CardDescription>
+        <CardDescription>What this branch offers. Configure ongoing upkeep under Maintenance and Facilities &amp; Amenities.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         {catalogue.isLoading || links.isLoading ? <LoadingRows rows={3} /> : groups.map(([cat, label]) => (
@@ -301,7 +301,7 @@ export function HostelPolicies({ hostel, canManage }: SectionProps) {
       <CardHeader className="flex-row items-start justify-between">
         <div>
           <CardTitle>Policies</CardTitle>
-          <CardDescription>Check-in, notice period, refunds and similar terms. Enforceable hostel rules arrive in phase 6.</CardDescription>
+          <CardDescription>Check-in, notice period, refunds and similar branch terms. Enforceable hostel rules live under Hostel Rules.</CardDescription>
         </div>
         {canManage && <Button size="sm" onClick={() => setEditing(null)}><Plus className="size-4" />Add policy</Button>}
       </CardHeader>

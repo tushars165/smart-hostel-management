@@ -16,6 +16,12 @@ export async function choose(page: Page, label: string | RegExp, option: string 
   await page.getByRole("option", { name: option }).first().click();
 }
 
+/** Radix select by combobox index within a container (page or dialog). */
+export async function pickCombo(page: Page, container: ReturnType<Page["locator"]>, index: number, option: string | RegExp) {
+  await container.getByRole("combobox").nth(index).click();
+  await page.getByRole("option", { name: option }).first().click();
+}
+
 /** Unique, clearly-labelled test values for each run. */
 export const stamp = Date.now().toString().slice(-7);
 export const uniquePhone = (prefix: string) => `${prefix}${Date.now().toString().slice(-8)}`.slice(0, 10);

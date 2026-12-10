@@ -142,7 +142,7 @@ export default function Defaulters() {
             </Table>
           )}
       </CardContent></Card>
-      <p className="mt-2 text-xs text-muted-foreground">Overdue status, late fees and escalation are updated every night. Automatic SMS, WhatsApp and email reminders arrive with notifications in phase 8; log reminders you send yourself here.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Overdue status, late fees, escalation, and scheduled reminders update automatically; log any manual follow-ups here.</p>
 
       <RecordPaymentDialog open={!!paying} onOpenChange={(o) => !o && setPaying(null)} residentId={paying?.resident_id} />
       <ReminderDialog open={!!reminding} onOpenChange={(o) => !o && setReminding(null)}

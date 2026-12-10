@@ -328,8 +328,8 @@ export function GuardianDialog({ open, onOpenChange, resident, link }: {
           </Field>
           {([
             ["is_primary", "Primary guardian", "First contact for this resident."],
-            ["receives_alerts", "Receives alerts", "Notifications about this resident (from phase 8)."],
-            ["can_approve_leave", "Can approve leave", "Only applies once the guardian is verified (phase 5)."],
+            ["receives_alerts", "Receives alerts", "Notifications and alerts about this resident."],
+            ["can_approve_leave", "Can approve leave", "Applies once the guardian account is verified."],
           ] as const).map(([k, label, hint]) => (
             <label key={k} className="flex items-center justify-between gap-4 rounded-lg border p-3">
               <span><span className="block text-sm font-medium">{label}</span><span className="text-xs text-muted-foreground">{hint}</span></span>
@@ -371,7 +371,7 @@ export function VerifyGuardianDialog({ open, onOpenChange, orgId, guardian }: {
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Verify {guardian.full_name}</DialogTitle>
-          <DialogDescription>Verified guardians see the resident's room, contact details and photo in their portal, and can approve leave from phase 5.</DialogDescription>
+          <DialogDescription>Verified guardians see the resident's room, contact details and photo in their portal, and can approve leave requests.</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <Field label="Result">

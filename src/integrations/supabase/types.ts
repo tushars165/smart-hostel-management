@@ -30,6 +30,228 @@ export type Database = {
           { foreignKeyName: "amenities_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
         ];
       };
+      announcements: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string | null;
+          title: string;
+          body: string;
+          category: Database["public"]["Enums"]["announcement_category"];
+          priority: Database["public"]["Enums"]["announcement_priority"];
+          target_audience: Database["public"]["Enums"]["announcement_audience"];
+          is_pinned: boolean;
+          is_published: boolean;
+          published_at: string;
+          expires_at: string | null;
+          published_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id?: string | null;
+          title: string;
+          body: string;
+          category?: Database["public"]["Enums"]["announcement_category"];
+          priority?: Database["public"]["Enums"]["announcement_priority"];
+          target_audience?: Database["public"]["Enums"]["announcement_audience"];
+          is_pinned?: boolean;
+          is_published?: boolean;
+          published_at?: string;
+          expires_at?: string | null;
+          published_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string | null;
+          title?: string;
+          body?: string;
+          category?: Database["public"]["Enums"]["announcement_category"];
+          priority?: Database["public"]["Enums"]["announcement_priority"];
+          target_audience?: Database["public"]["Enums"]["announcement_audience"];
+          is_pinned?: boolean;
+          is_published?: boolean;
+          published_at?: string;
+          expires_at?: string | null;
+          published_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "announcements_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "announcements_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      attendance_corrections: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          attendance_log_id: string | null;
+          previous_status: Database["public"]["Enums"]["presence_status"];
+          new_status: Database["public"]["Enums"]["presence_status"];
+          corrected_time: string;
+          reason: string;
+          corrected_by: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          attendance_log_id?: string | null;
+          previous_status: Database["public"]["Enums"]["presence_status"];
+          new_status: Database["public"]["Enums"]["presence_status"];
+          corrected_time?: string;
+          reason: string;
+          corrected_by: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          resident_id?: string;
+          attendance_log_id?: string | null;
+          previous_status?: Database["public"]["Enums"]["presence_status"];
+          new_status?: Database["public"]["Enums"]["presence_status"];
+          corrected_time?: string;
+          reason?: string;
+          corrected_by?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "attendance_corrections_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "attendance_corrections_attendance_log_id_fkey"; columns: ["attendance_log_id"]; isOneToOne: false; referencedRelation: "attendance_logs"; referencedColumns: ["id"] },
+          { foreignKeyName: "attendance_corrections_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "attendance_corrections_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      attendance_exceptions: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          leave_request_id: string | null;
+          outpass_id: string | null;
+          attendance_log_id: string | null;
+          exception_type: Database["public"]["Enums"]["attendance_exception_type"];
+          severity: Database["public"]["Enums"]["exception_severity"];
+          status: Database["public"]["Enums"]["exception_status"];
+          detected_at: string;
+          details: string | null;
+          resolved_by: string | null;
+          resolved_at: string | null;
+          resolution_notes: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          leave_request_id?: string | null;
+          outpass_id?: string | null;
+          attendance_log_id?: string | null;
+          exception_type: Database["public"]["Enums"]["attendance_exception_type"];
+          severity?: Database["public"]["Enums"]["exception_severity"];
+          status?: Database["public"]["Enums"]["exception_status"];
+          detected_at?: string;
+          details?: string | null;
+          resolved_by?: string | null;
+          resolved_at?: string | null;
+          resolution_notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          resident_id?: string;
+          leave_request_id?: string | null;
+          outpass_id?: string | null;
+          attendance_log_id?: string | null;
+          exception_type?: Database["public"]["Enums"]["attendance_exception_type"];
+          severity?: Database["public"]["Enums"]["exception_severity"];
+          status?: Database["public"]["Enums"]["exception_status"];
+          detected_at?: string;
+          details?: string | null;
+          resolved_by?: string | null;
+          resolved_at?: string | null;
+          resolution_notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "attendance_exceptions_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "attendance_exceptions_leave_request_id_fkey"; columns: ["leave_request_id"]; isOneToOne: false; referencedRelation: "leave_requests"; referencedColumns: ["id"] },
+          { foreignKeyName: "attendance_exceptions_outpass_id_fkey"; columns: ["outpass_id"]; isOneToOne: false; referencedRelation: "outpasses"; referencedColumns: ["id"] },
+          { foreignKeyName: "attendance_exceptions_attendance_log_id_fkey"; columns: ["attendance_log_id"]; isOneToOne: false; referencedRelation: "attendance_logs"; referencedColumns: ["id"] },
+          { foreignKeyName: "attendance_exceptions_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "attendance_exceptions_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      attendance_logs: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          event_type: Database["public"]["Enums"]["attendance_event_type"];
+          event_time: string;
+          recorded_by: string | null;
+          recording_method: Database["public"]["Enums"]["attendance_recording_method"];
+          device_id: string | null;
+          outpass_id: string | null;
+          remarks: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          event_type: Database["public"]["Enums"]["attendance_event_type"];
+          event_time?: string;
+          recorded_by?: string | null;
+          recording_method?: Database["public"]["Enums"]["attendance_recording_method"];
+          device_id?: string | null;
+          outpass_id?: string | null;
+          remarks?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          resident_id?: string;
+          event_type?: Database["public"]["Enums"]["attendance_event_type"];
+          event_time?: string;
+          recorded_by?: string | null;
+          recording_method?: Database["public"]["Enums"]["attendance_recording_method"];
+          device_id?: string | null;
+          outpass_id?: string | null;
+          remarks?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "attendance_logs_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "attendance_logs_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "attendance_logs_device_id_fkey"; columns: ["device_id"]; isOneToOne: false; referencedRelation: "entry_exit_devices"; referencedColumns: ["id"] },
+          { foreignKeyName: "attendance_logs_outpass_id_fkey"; columns: ["outpass_id"]; isOneToOne: false; referencedRelation: "outpasses"; referencedColumns: ["id"] },
+          { foreignKeyName: "attendance_logs_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
       audit_logs: {
         Row: {
           id: number;
@@ -69,6 +291,60 @@ export type Database = {
         };
         Relationships: [
           { foreignKeyName: "audit_logs_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+        ];
+      };
+      automation_rules: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string | null;
+          event_key: string;
+          name: string;
+          description: string | null;
+          channels: Database["public"]["Enums"]["notification_channel"][];
+          is_enabled: boolean;
+          timezone: string;
+          send_hour: number;
+          config: Json;
+          last_run_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id?: string | null;
+          event_key: string;
+          name: string;
+          description?: string | null;
+          channels?: Database["public"]["Enums"]["notification_channel"][];
+          is_enabled?: boolean;
+          timezone?: string;
+          send_hour?: number;
+          config?: Json;
+          last_run_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string | null;
+          event_key?: string;
+          name?: string;
+          description?: string | null;
+          channels?: Database["public"]["Enums"]["notification_channel"][];
+          is_enabled?: boolean;
+          timezone?: string;
+          send_hour?: number;
+          config?: Json;
+          last_run_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "automation_rules_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "automation_rules_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
         ];
       };
       bed_allocations: {
@@ -285,6 +561,180 @@ export type Database = {
           { foreignKeyName: "billing_settings_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: true; referencedRelation: "organizations"; referencedColumns: ["id"] },
         ];
       };
+      disciplinary_actions: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          violation_id: string;
+          resident_id: string;
+          action_number: string;
+          action_type: Database["public"]["Enums"]["disciplinary_action_type"];
+          fine_amount: number;
+          fine_status: Database["public"]["Enums"]["fine_billing_status"];
+          invoice_id: string | null;
+          summary: string;
+          effective_from: string;
+          effective_until: string | null;
+          status: Database["public"]["Enums"]["disciplinary_status"];
+          appeal_notes: string | null;
+          appealed_at: string | null;
+          appeal_decided_by: string | null;
+          appeal_decided_at: string | null;
+          appeal_decision_notes: string | null;
+          issued_by: string;
+          issued_at: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          violation_id: string;
+          resident_id: string;
+          action_number: string;
+          action_type: Database["public"]["Enums"]["disciplinary_action_type"];
+          fine_amount?: number;
+          fine_status?: Database["public"]["Enums"]["fine_billing_status"];
+          invoice_id?: string | null;
+          summary: string;
+          effective_from?: string;
+          effective_until?: string | null;
+          status?: Database["public"]["Enums"]["disciplinary_status"];
+          appeal_notes?: string | null;
+          appealed_at?: string | null;
+          appeal_decided_by?: string | null;
+          appeal_decided_at?: string | null;
+          appeal_decision_notes?: string | null;
+          issued_by: string;
+          issued_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          violation_id?: string;
+          resident_id?: string;
+          action_number?: string;
+          action_type?: Database["public"]["Enums"]["disciplinary_action_type"];
+          fine_amount?: number;
+          fine_status?: Database["public"]["Enums"]["fine_billing_status"];
+          invoice_id?: string | null;
+          summary?: string;
+          effective_from?: string;
+          effective_until?: string | null;
+          status?: Database["public"]["Enums"]["disciplinary_status"];
+          appeal_notes?: string | null;
+          appealed_at?: string | null;
+          appeal_decided_by?: string | null;
+          appeal_decided_at?: string | null;
+          appeal_decision_notes?: string | null;
+          issued_by?: string;
+          issued_at?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "disciplinary_actions_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "disciplinary_actions_violation_id_fkey"; columns: ["violation_id"]; isOneToOne: false; referencedRelation: "rule_violations"; referencedColumns: ["id"] },
+          { foreignKeyName: "disciplinary_actions_invoice_id_fkey"; columns: ["invoice_id"]; isOneToOne: false; referencedRelation: "invoices"; referencedColumns: ["id"] },
+          { foreignKeyName: "disciplinary_actions_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "disciplinary_actions_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      documents: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string | null;
+          title: string;
+          category: string;
+          storage_path: string;
+          file_name: string | null;
+          mime_type: string | null;
+          size_bytes: number | null;
+          uploaded_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id?: string | null;
+          title: string;
+          category?: string;
+          storage_path: string;
+          file_name?: string | null;
+          mime_type?: string | null;
+          size_bytes?: number | null;
+          uploaded_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string | null;
+          title?: string;
+          category?: string;
+          storage_path?: string;
+          file_name?: string | null;
+          mime_type?: string | null;
+          size_bytes?: number | null;
+          uploaded_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "documents_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "documents_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      entry_exit_devices: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          name: string;
+          device_code: string;
+          location_label: string | null;
+          device_type: Database["public"]["Enums"]["entry_exit_device_type"];
+          is_active: boolean;
+          last_seen_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          name: string;
+          device_code: string;
+          location_label?: string | null;
+          device_type?: Database["public"]["Enums"]["entry_exit_device_type"];
+          is_active?: boolean;
+          last_seen_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          name?: string;
+          device_code?: string;
+          location_label?: string | null;
+          device_type?: Database["public"]["Enums"]["entry_exit_device_type"];
+          is_active?: boolean;
+          last_seen_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "entry_exit_devices_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "entry_exit_devices_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
       expense_categories: {
         Row: {
           id: string;
@@ -465,6 +915,142 @@ export type Database = {
           { foreignKeyName: "floors_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
         ];
       };
+      food_expenses: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          title: string;
+          category: Database["public"]["Enums"]["food_expense_category"];
+          amount: number;
+          expense_date: string;
+          vendor: string | null;
+          invoice_ref: string | null;
+          notes: string | null;
+          recorded_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          title: string;
+          category?: Database["public"]["Enums"]["food_expense_category"];
+          amount: number;
+          expense_date?: string;
+          vendor?: string | null;
+          invoice_ref?: string | null;
+          notes?: string | null;
+          recorded_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          title?: string;
+          category?: Database["public"]["Enums"]["food_expense_category"];
+          amount?: number;
+          expense_date?: string;
+          vendor?: string | null;
+          invoice_ref?: string | null;
+          notes?: string | null;
+          recorded_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "food_expenses_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "food_expenses_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      food_menus: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          menu_date: string;
+          meal_slot: Database["public"]["Enums"]["meal_slot"];
+          items: string;
+          veg_items: string | null;
+          non_veg_items: string | null;
+          is_special: boolean;
+          notes: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          menu_date: string;
+          meal_slot: Database["public"]["Enums"]["meal_slot"];
+          items: string;
+          veg_items?: string | null;
+          non_veg_items?: string | null;
+          is_special?: boolean;
+          notes?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          menu_date?: string;
+          meal_slot?: Database["public"]["Enums"]["meal_slot"];
+          items?: string;
+          veg_items?: string | null;
+          non_veg_items?: string | null;
+          is_special?: boolean;
+          notes?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "food_menus_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "food_menus_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      food_preferences: {
+        Row: {
+          resident_id: string;
+          organization_id: string;
+          hostel_id: string;
+          diet_type: Database["public"]["Enums"]["diet_type"];
+          allergies: string | null;
+          spice_level: string | null;
+          notes: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          resident_id: string;
+          organization_id: string;
+          hostel_id: string;
+          diet_type?: Database["public"]["Enums"]["diet_type"];
+          allergies?: string | null;
+          spice_level?: string | null;
+          notes?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          resident_id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          diet_type?: Database["public"]["Enums"]["diet_type"];
+          allergies?: string | null;
+          spice_level?: string | null;
+          notes?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "food_preferences_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "food_preferences_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "food_preferences_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
       guardians: {
         Row: {
           id: string;
@@ -572,6 +1158,8 @@ export type Database = {
           facility_id: string;
           is_available: boolean;
           notes: string | null;
+          maintenance_status: string;
+          last_serviced_on: string | null;
         };
         Insert: {
           organization_id: string;
@@ -579,6 +1167,8 @@ export type Database = {
           facility_id: string;
           is_available?: boolean;
           notes?: string | null;
+          maintenance_status?: string;
+          last_serviced_on?: string | null;
         };
         Update: {
           organization_id?: string;
@@ -586,6 +1176,8 @@ export type Database = {
           facility_id?: string;
           is_available?: boolean;
           notes?: string | null;
+          maintenance_status?: string;
+          last_serviced_on?: string | null;
         };
         Relationships: [
           { foreignKeyName: "hostel_facilities_facility_id_fkey"; columns: ["facility_id"]; isOneToOne: false; referencedRelation: "facilities"; referencedColumns: ["id"] },
@@ -706,6 +1298,63 @@ export type Database = {
           { foreignKeyName: "hostel_policies_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
         ];
       };
+      hostel_rules: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string | null;
+          category: Database["public"]["Enums"]["rule_category"];
+          title: string;
+          description: string;
+          severity: Database["public"]["Enums"]["violation_severity"];
+          default_fine_amount: number;
+          requires_acknowledgement: boolean;
+          effective_from: string;
+          effective_until: string | null;
+          is_active: boolean;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id?: string | null;
+          category?: Database["public"]["Enums"]["rule_category"];
+          title: string;
+          description: string;
+          severity?: Database["public"]["Enums"]["violation_severity"];
+          default_fine_amount?: number;
+          requires_acknowledgement?: boolean;
+          effective_from?: string;
+          effective_until?: string | null;
+          is_active?: boolean;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string | null;
+          category?: Database["public"]["Enums"]["rule_category"];
+          title?: string;
+          description?: string;
+          severity?: Database["public"]["Enums"]["violation_severity"];
+          default_fine_amount?: number;
+          requires_acknowledgement?: boolean;
+          effective_from?: string;
+          effective_until?: string | null;
+          is_active?: boolean;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "hostel_rules_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "hostel_rules_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
       hostels: {
         Row: {
           id: string;
@@ -775,6 +1424,106 @@ export type Database = {
         };
         Relationships: [
           { foreignKeyName: "hostels_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+        ];
+      };
+      inventory_items: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          name: string;
+          category: Database["public"]["Enums"]["inventory_category"];
+          unit: string;
+          current_qty: number;
+          reorder_level: number;
+          unit_cost: number;
+          supplier_name: string | null;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          name: string;
+          category?: Database["public"]["Enums"]["inventory_category"];
+          unit?: string;
+          current_qty?: number;
+          reorder_level?: number;
+          unit_cost?: number;
+          supplier_name?: string | null;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          name?: string;
+          category?: Database["public"]["Enums"]["inventory_category"];
+          unit?: string;
+          current_qty?: number;
+          reorder_level?: number;
+          unit_cost?: number;
+          supplier_name?: string | null;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "inventory_items_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "inventory_items_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      inventory_transactions: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          item_id: string;
+          txn_type: Database["public"]["Enums"]["inventory_txn_type"];
+          quantity: number;
+          unit_cost: number;
+          total_cost: number;
+          reference: string | null;
+          notes: string | null;
+          recorded_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          item_id: string;
+          txn_type: Database["public"]["Enums"]["inventory_txn_type"];
+          quantity: number;
+          unit_cost?: number;
+          total_cost?: number;
+          reference?: string | null;
+          notes?: string | null;
+          recorded_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          item_id?: string;
+          txn_type?: Database["public"]["Enums"]["inventory_txn_type"];
+          quantity?: number;
+          unit_cost?: number;
+          total_cost?: number;
+          reference?: string | null;
+          notes?: string | null;
+          recorded_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "inventory_transactions_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "inventory_transactions_item_id_fkey"; columns: ["item_id"]; isOneToOne: false; referencedRelation: "inventory_items"; referencedColumns: ["id"] },
+          { foreignKeyName: "inventory_transactions_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
         ];
       };
       invoice_items: {
@@ -1014,6 +1763,440 @@ export type Database = {
           { foreignKeyName: "late_fees_organization_id_invoice_id_fkey"; columns: ["organization_id","invoice_id"]; isOneToOne: false; referencedRelation: "invoices"; referencedColumns: ["organization_id","id"] },
         ];
       };
+      leave_approvals: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          leave_request_id: string;
+          stage: Database["public"]["Enums"]["approval_stage"];
+          decision: Database["public"]["Enums"]["approval_decision"];
+          actor_user_id: string;
+          guardian_id: string | null;
+          remarks: string | null;
+          decided_at: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          leave_request_id: string;
+          stage: Database["public"]["Enums"]["approval_stage"];
+          decision: Database["public"]["Enums"]["approval_decision"];
+          actor_user_id: string;
+          guardian_id?: string | null;
+          remarks?: string | null;
+          decided_at?: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          leave_request_id?: string;
+          stage?: Database["public"]["Enums"]["approval_stage"];
+          decision?: Database["public"]["Enums"]["approval_decision"];
+          actor_user_id?: string;
+          guardian_id?: string | null;
+          remarks?: string | null;
+          decided_at?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "leave_approvals_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "leave_approvals_leave_request_id_fkey"; columns: ["leave_request_id"]; isOneToOne: false; referencedRelation: "leave_requests"; referencedColumns: ["id"] },
+          { foreignKeyName: "leave_approvals_guardian_id_fkey"; columns: ["guardian_id"]; isOneToOne: false; referencedRelation: "guardians"; referencedColumns: ["id"] },
+          { foreignKeyName: "leave_approvals_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      leave_requests: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          request_number: string;
+          leave_type: Database["public"]["Enums"]["leave_type"];
+          reason: string;
+          destination: string;
+          departure_time: string;
+          expected_return: string;
+          contact_during_leave: string;
+          supporting_doc_path: string | null;
+          status: Database["public"]["Enums"]["leave_status"];
+          guardian_decided_at: string | null;
+          warden_decided_at: string | null;
+          rejected_reason: string | null;
+          cancelled_at: string | null;
+          submitted_by: string | null;
+          created_at: string;
+          updated_at: string;
+          outside_default_timings: boolean;
+          timing_note: string | null;
+          guardian_timing_approved: boolean;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          request_number: string;
+          leave_type?: Database["public"]["Enums"]["leave_type"];
+          reason: string;
+          destination: string;
+          departure_time: string;
+          expected_return: string;
+          contact_during_leave: string;
+          supporting_doc_path?: string | null;
+          status?: Database["public"]["Enums"]["leave_status"];
+          guardian_decided_at?: string | null;
+          warden_decided_at?: string | null;
+          rejected_reason?: string | null;
+          cancelled_at?: string | null;
+          submitted_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          outside_default_timings?: boolean;
+          timing_note?: string | null;
+          guardian_timing_approved?: boolean;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          resident_id?: string;
+          request_number?: string;
+          leave_type?: Database["public"]["Enums"]["leave_type"];
+          reason?: string;
+          destination?: string;
+          departure_time?: string;
+          expected_return?: string;
+          contact_during_leave?: string;
+          supporting_doc_path?: string | null;
+          status?: Database["public"]["Enums"]["leave_status"];
+          guardian_decided_at?: string | null;
+          warden_decided_at?: string | null;
+          rejected_reason?: string | null;
+          cancelled_at?: string | null;
+          submitted_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          outside_default_timings?: boolean;
+          timing_note?: string | null;
+          guardian_timing_approved?: boolean;
+        };
+        Relationships: [
+          { foreignKeyName: "leave_requests_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "leave_requests_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "leave_requests_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      leave_return_records: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          leave_request_id: string;
+          outpass_id: string;
+          resident_id: string;
+          expected_return: string;
+          actual_return: string;
+          was_late: boolean;
+          late_minutes: number;
+          recorded_by: string | null;
+          remarks: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          leave_request_id: string;
+          outpass_id: string;
+          resident_id: string;
+          expected_return: string;
+          actual_return?: string;
+          was_late?: boolean;
+          late_minutes?: number;
+          recorded_by?: string | null;
+          remarks?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          leave_request_id?: string;
+          outpass_id?: string;
+          resident_id?: string;
+          expected_return?: string;
+          actual_return?: string;
+          was_late?: boolean;
+          late_minutes?: number;
+          recorded_by?: string | null;
+          remarks?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "leave_return_records_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "leave_return_records_leave_request_id_fkey"; columns: ["leave_request_id"]; isOneToOne: false; referencedRelation: "leave_requests"; referencedColumns: ["id"] },
+          { foreignKeyName: "leave_return_records_outpass_id_fkey"; columns: ["outpass_id"]; isOneToOne: true; referencedRelation: "outpasses"; referencedColumns: ["id"] },
+          { foreignKeyName: "leave_return_records_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "leave_return_records_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      maintenance_requests: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string | null;
+          room_id: string | null;
+          request_number: string;
+          category: Database["public"]["Enums"]["maintenance_category"];
+          priority: Database["public"]["Enums"]["maintenance_priority"];
+          title: string;
+          description: string;
+          photo_path: string | null;
+          status: Database["public"]["Enums"]["maintenance_status"];
+          assigned_to: string | null;
+          assigned_at: string | null;
+          started_at: string | null;
+          resolved_at: string | null;
+          closed_at: string | null;
+          resolution_summary: string | null;
+          reported_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id?: string | null;
+          room_id?: string | null;
+          request_number: string;
+          category?: Database["public"]["Enums"]["maintenance_category"];
+          priority?: Database["public"]["Enums"]["maintenance_priority"];
+          title: string;
+          description: string;
+          photo_path?: string | null;
+          status?: Database["public"]["Enums"]["maintenance_status"];
+          assigned_to?: string | null;
+          assigned_at?: string | null;
+          started_at?: string | null;
+          resolved_at?: string | null;
+          closed_at?: string | null;
+          resolution_summary?: string | null;
+          reported_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          resident_id?: string | null;
+          room_id?: string | null;
+          request_number?: string;
+          category?: Database["public"]["Enums"]["maintenance_category"];
+          priority?: Database["public"]["Enums"]["maintenance_priority"];
+          title?: string;
+          description?: string;
+          photo_path?: string | null;
+          status?: Database["public"]["Enums"]["maintenance_status"];
+          assigned_to?: string | null;
+          assigned_at?: string | null;
+          started_at?: string | null;
+          resolved_at?: string | null;
+          closed_at?: string | null;
+          resolution_summary?: string | null;
+          reported_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "maintenance_requests_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "maintenance_requests_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "maintenance_requests_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "maintenance_requests_room_id_fkey"; columns: ["room_id"]; isOneToOne: false; referencedRelation: "rooms"; referencedColumns: ["id"] },
+        ];
+      };
+      maintenance_updates: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          request_id: string;
+          status_from: Database["public"]["Enums"]["maintenance_status"] | null;
+          status_to: Database["public"]["Enums"]["maintenance_status"];
+          notes: string;
+          photo_path: string | null;
+          updated_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          request_id: string;
+          status_from?: Database["public"]["Enums"]["maintenance_status"] | null;
+          status_to: Database["public"]["Enums"]["maintenance_status"];
+          notes: string;
+          photo_path?: string | null;
+          updated_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          request_id?: string;
+          status_from?: Database["public"]["Enums"]["maintenance_status"] | null;
+          status_to?: Database["public"]["Enums"]["maintenance_status"];
+          notes?: string;
+          photo_path?: string | null;
+          updated_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "maintenance_updates_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "maintenance_updates_request_id_fkey"; columns: ["request_id"]; isOneToOne: false; referencedRelation: "maintenance_requests"; referencedColumns: ["id"] },
+          { foreignKeyName: "maintenance_updates_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      meal_attendance: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          meal_date: string;
+          meal_slot: Database["public"]["Enums"]["meal_slot"];
+          attended: boolean;
+          recorded_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          meal_date?: string;
+          meal_slot: Database["public"]["Enums"]["meal_slot"];
+          attended?: boolean;
+          recorded_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          resident_id?: string;
+          meal_date?: string;
+          meal_slot?: Database["public"]["Enums"]["meal_slot"];
+          attended?: boolean;
+          recorded_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "meal_attendance_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "meal_attendance_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "meal_attendance_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      meal_feedback: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          meal_date: string;
+          meal_slot: Database["public"]["Enums"]["meal_slot"];
+          rating: number;
+          comments: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          meal_date?: string;
+          meal_slot: Database["public"]["Enums"]["meal_slot"];
+          rating: number;
+          comments?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          resident_id?: string;
+          meal_date?: string;
+          meal_slot?: Database["public"]["Enums"]["meal_slot"];
+          rating?: number;
+          comments?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "meal_feedback_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "meal_feedback_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "meal_feedback_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      meal_plans: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string | null;
+          name: string;
+          description: string | null;
+          monthly_price: number;
+          includes_breakfast: boolean;
+          includes_lunch: boolean;
+          includes_snacks: boolean;
+          includes_dinner: boolean;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id?: string | null;
+          name: string;
+          description?: string | null;
+          monthly_price?: number;
+          includes_breakfast?: boolean;
+          includes_lunch?: boolean;
+          includes_snacks?: boolean;
+          includes_dinner?: boolean;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string | null;
+          name?: string;
+          description?: string | null;
+          monthly_price?: number;
+          includes_breakfast?: boolean;
+          includes_lunch?: boolean;
+          includes_snacks?: boolean;
+          includes_dinner?: boolean;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "meal_plans_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "meal_plans_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
       member_roles: {
         Row: {
           id: string;
@@ -1047,6 +2230,168 @@ export type Database = {
           { foreignKeyName: "member_roles_member_id_fkey"; columns: ["member_id"]; isOneToOne: false; referencedRelation: "organization_members"; referencedColumns: ["id"] },
           { foreignKeyName: "member_roles_role_id_fkey"; columns: ["role_id"]; isOneToOne: false; referencedRelation: "roles"; referencedColumns: ["id"] },
           { foreignKeyName: "member_roles_hostel_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      notification_logs: {
+        Row: {
+          id: string;
+          organization_id: string;
+          notification_id: string | null;
+          template_id: string | null;
+          event_key: string;
+          channel: Database["public"]["Enums"]["notification_channel"];
+          recipient_user_id: string | null;
+          recipient_address: string | null;
+          payload: Json;
+          status: Database["public"]["Enums"]["notification_delivery_status"];
+          attempts: number;
+          max_attempts: number;
+          next_retry_at: string | null;
+          last_error: string | null;
+          idempotency_key: string;
+          provider_message_id: string | null;
+          sent_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          notification_id?: string | null;
+          template_id?: string | null;
+          event_key: string;
+          channel: Database["public"]["Enums"]["notification_channel"];
+          recipient_user_id?: string | null;
+          recipient_address?: string | null;
+          payload?: Json;
+          status?: Database["public"]["Enums"]["notification_delivery_status"];
+          attempts?: number;
+          max_attempts?: number;
+          next_retry_at?: string | null;
+          last_error?: string | null;
+          idempotency_key: string;
+          provider_message_id?: string | null;
+          sent_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          notification_id?: string | null;
+          template_id?: string | null;
+          event_key?: string;
+          channel?: Database["public"]["Enums"]["notification_channel"];
+          recipient_user_id?: string | null;
+          recipient_address?: string | null;
+          payload?: Json;
+          status?: Database["public"]["Enums"]["notification_delivery_status"];
+          attempts?: number;
+          max_attempts?: number;
+          next_retry_at?: string | null;
+          last_error?: string | null;
+          idempotency_key?: string;
+          provider_message_id?: string | null;
+          sent_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "notification_logs_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "notification_logs_notification_id_fkey"; columns: ["notification_id"]; isOneToOne: false; referencedRelation: "notifications"; referencedColumns: ["id"] },
+          { foreignKeyName: "notification_logs_template_id_fkey"; columns: ["template_id"]; isOneToOne: false; referencedRelation: "notification_templates"; referencedColumns: ["id"] },
+        ];
+      };
+      notification_templates: {
+        Row: {
+          id: string;
+          organization_id: string | null;
+          event_key: string;
+          channel: Database["public"]["Enums"]["notification_channel"];
+          subject: string | null;
+          body_template: string;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id?: string | null;
+          event_key: string;
+          channel: Database["public"]["Enums"]["notification_channel"];
+          subject?: string | null;
+          body_template: string;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string | null;
+          event_key?: string;
+          channel?: Database["public"]["Enums"]["notification_channel"];
+          subject?: string | null;
+          body_template?: string;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "notification_templates_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+        ];
+      };
+      notifications: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string | null;
+          user_id: string;
+          resident_id: string | null;
+          title: string;
+          body: string;
+          category: Database["public"]["Enums"]["notification_category"];
+          priority: Database["public"]["Enums"]["announcement_priority"];
+          action_url: string | null;
+          entity_type: string | null;
+          entity_id: string | null;
+          read_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id?: string | null;
+          user_id: string;
+          resident_id?: string | null;
+          title: string;
+          body: string;
+          category?: Database["public"]["Enums"]["notification_category"];
+          priority?: Database["public"]["Enums"]["announcement_priority"];
+          action_url?: string | null;
+          entity_type?: string | null;
+          entity_id?: string | null;
+          read_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string | null;
+          user_id?: string;
+          resident_id?: string | null;
+          title?: string;
+          body?: string;
+          category?: Database["public"]["Enums"]["notification_category"];
+          priority?: Database["public"]["Enums"]["announcement_priority"];
+          action_url?: string | null;
+          entity_type?: string | null;
+          entity_id?: string | null;
+          read_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "notifications_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "notifications_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
         ];
       };
       org_counters: {
@@ -1246,6 +2591,7 @@ export type Database = {
           created_by: string | null;
           created_at: string;
           updated_at: string;
+          theme_key: string;
         };
         Insert: {
           id?: string;
@@ -1259,6 +2605,7 @@ export type Database = {
           created_by?: string | null;
           created_at?: string;
           updated_at?: string;
+          theme_key: string;
         };
         Update: {
           id?: string;
@@ -1272,8 +2619,80 @@ export type Database = {
           created_by?: string | null;
           created_at?: string;
           updated_at?: string;
+          theme_key?: string;
         };
         Relationships: [
+        ];
+      };
+      outpasses: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          leave_request_id: string;
+          outpass_code: string;
+          qr_token: string;
+          status: Database["public"]["Enums"]["outpass_status"];
+          valid_from: string;
+          valid_until: string;
+          exit_logged_at: string | null;
+          exit_logged_by: string | null;
+          return_logged_at: string | null;
+          return_logged_by: string | null;
+          revoked_by: string | null;
+          revoked_at: string | null;
+          revoke_reason: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          leave_request_id: string;
+          outpass_code: string;
+          qr_token: string;
+          status?: Database["public"]["Enums"]["outpass_status"];
+          valid_from: string;
+          valid_until: string;
+          exit_logged_at?: string | null;
+          exit_logged_by?: string | null;
+          return_logged_at?: string | null;
+          return_logged_by?: string | null;
+          revoked_by?: string | null;
+          revoked_at?: string | null;
+          revoke_reason?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          resident_id?: string;
+          leave_request_id?: string;
+          outpass_code?: string;
+          qr_token?: string;
+          status?: Database["public"]["Enums"]["outpass_status"];
+          valid_from?: string;
+          valid_until?: string;
+          exit_logged_at?: string | null;
+          exit_logged_by?: string | null;
+          return_logged_at?: string | null;
+          return_logged_by?: string | null;
+          revoked_by?: string | null;
+          revoked_at?: string | null;
+          revoke_reason?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "outpasses_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "outpasses_leave_request_id_fkey"; columns: ["leave_request_id"]; isOneToOne: true; referencedRelation: "leave_requests"; referencedColumns: ["id"] },
+          { foreignKeyName: "outpasses_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "outpasses_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
         ];
       };
       payment_allocations: {
@@ -1304,6 +2723,77 @@ export type Database = {
         Relationships: [
           { foreignKeyName: "payment_allocations_organization_id_payment_id_fkey"; columns: ["organization_id","payment_id"]; isOneToOne: false; referencedRelation: "payments"; referencedColumns: ["organization_id","id"] },
           { foreignKeyName: "payment_allocations_organization_id_invoice_id_fkey"; columns: ["organization_id","invoice_id"]; isOneToOne: false; referencedRelation: "invoices"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      payment_orders: {
+        Row: {
+          id: string;
+          organization_id: string;
+          purpose: Database["public"]["Enums"]["payment_order_purpose"];
+          invoice_id: string | null;
+          resident_id: string | null;
+          plan_id: string | null;
+          billing_cycle: Database["public"]["Enums"]["billing_cycle"] | null;
+          amount: number;
+          currency: string;
+          provider: string;
+          provider_order_id: string;
+          provider_payment_id: string | null;
+          provider_signature: string | null;
+          status: Database["public"]["Enums"]["payment_order_status"];
+          webhook_payload: Json;
+          created_by: string | null;
+          captured_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          purpose: Database["public"]["Enums"]["payment_order_purpose"];
+          invoice_id?: string | null;
+          resident_id?: string | null;
+          plan_id?: string | null;
+          billing_cycle?: Database["public"]["Enums"]["billing_cycle"] | null;
+          amount: number;
+          currency?: string;
+          provider?: string;
+          provider_order_id: string;
+          provider_payment_id?: string | null;
+          provider_signature?: string | null;
+          status?: Database["public"]["Enums"]["payment_order_status"];
+          webhook_payload?: Json;
+          created_by?: string | null;
+          captured_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          purpose?: Database["public"]["Enums"]["payment_order_purpose"];
+          invoice_id?: string | null;
+          resident_id?: string | null;
+          plan_id?: string | null;
+          billing_cycle?: Database["public"]["Enums"]["billing_cycle"] | null;
+          amount?: number;
+          currency?: string;
+          provider?: string;
+          provider_order_id?: string;
+          provider_payment_id?: string | null;
+          provider_signature?: string | null;
+          status?: Database["public"]["Enums"]["payment_order_status"];
+          webhook_payload?: Json;
+          created_by?: string | null;
+          captured_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "payment_orders_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "payment_orders_invoice_id_fkey"; columns: ["invoice_id"]; isOneToOne: false; referencedRelation: "invoices"; referencedColumns: ["id"] },
+          { foreignKeyName: "payment_orders_resident_id_fkey"; columns: ["resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["id"] },
+          { foreignKeyName: "payment_orders_plan_id_fkey"; columns: ["plan_id"]; isOneToOne: false; referencedRelation: "plans"; referencedColumns: ["id"] },
         ];
       };
       payment_refunds: {
@@ -1535,6 +3025,28 @@ export type Database = {
         Update: {
           user_id?: string;
           created_at?: string;
+        };
+        Relationships: [
+        ];
+      };
+      platform_settings: {
+        Row: {
+          id: number;
+          default_theme_key: string;
+          updated_by: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          id?: number;
+          default_theme_key?: string;
+          updated_by?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          id?: number;
+          default_theme_key?: string;
+          updated_by?: string | null;
+          updated_at?: string;
         };
         Relationships: [
         ];
@@ -1806,6 +3318,137 @@ export type Database = {
         Relationships: [
           { foreignKeyName: "resident_guardians_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
           { foreignKeyName: "resident_guardians_organization_id_guardian_id_fkey"; columns: ["organization_id","guardian_id"]; isOneToOne: false; referencedRelation: "guardians"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      resident_meal_subscriptions: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          meal_plan_id: string;
+          status: Database["public"]["Enums"]["meal_subscription_status"];
+          monthly_charge: number;
+          start_date: string;
+          end_date: string | null;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          meal_plan_id: string;
+          status?: Database["public"]["Enums"]["meal_subscription_status"];
+          monthly_charge?: number;
+          start_date?: string;
+          end_date?: string | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          resident_id?: string;
+          meal_plan_id?: string;
+          status?: Database["public"]["Enums"]["meal_subscription_status"];
+          monthly_charge?: number;
+          start_date?: string;
+          end_date?: string | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "resident_meal_subscriptions_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "resident_meal_subscriptions_meal_plan_id_fkey"; columns: ["meal_plan_id"]; isOneToOne: false; referencedRelation: "meal_plans"; referencedColumns: ["id"] },
+          { foreignKeyName: "resident_meal_subscriptions_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "resident_meal_subscriptions_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      resident_presence: {
+        Row: {
+          resident_id: string;
+          organization_id: string;
+          hostel_id: string;
+          status: Database["public"]["Enums"]["presence_status"];
+          last_event_type: Database["public"]["Enums"]["attendance_event_type"] | null;
+          last_event_at: string | null;
+          last_event_id: string | null;
+          active_outpass_id: string | null;
+          expected_return_at: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          resident_id: string;
+          organization_id: string;
+          hostel_id: string;
+          status?: Database["public"]["Enums"]["presence_status"];
+          last_event_type?: Database["public"]["Enums"]["attendance_event_type"] | null;
+          last_event_at?: string | null;
+          last_event_id?: string | null;
+          active_outpass_id?: string | null;
+          expected_return_at?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          resident_id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          status?: Database["public"]["Enums"]["presence_status"];
+          last_event_type?: Database["public"]["Enums"]["attendance_event_type"] | null;
+          last_event_at?: string | null;
+          last_event_id?: string | null;
+          active_outpass_id?: string | null;
+          expected_return_at?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "resident_presence_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "resident_presence_last_event_id_fkey"; columns: ["last_event_id"]; isOneToOne: false; referencedRelation: "attendance_logs"; referencedColumns: ["id"] },
+          { foreignKeyName: "resident_presence_active_outpass_id_fkey"; columns: ["active_outpass_id"]; isOneToOne: false; referencedRelation: "outpasses"; referencedColumns: ["id"] },
+          { foreignKeyName: "resident_presence_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "resident_presence_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      resident_qr_codes: {
+        Row: {
+          id: string;
+          organization_id: string;
+          resident_id: string;
+          token: string;
+          is_active: boolean;
+          issued_at: string;
+          rotated_at: string | null;
+          created_by: string | null;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          resident_id: string;
+          token: string;
+          is_active?: boolean;
+          issued_at?: string;
+          rotated_at?: string | null;
+          created_by?: string | null;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          resident_id?: string;
+          token?: string;
+          is_active?: boolean;
+          issued_at?: string;
+          rotated_at?: string | null;
+          created_by?: string | null;
+        };
+        Relationships: [
+          { foreignKeyName: "resident_qr_codes_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "resident_qr_codes_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
         ];
       };
       resident_status_history: {
@@ -2317,6 +3960,112 @@ export type Database = {
           { foreignKeyName: "rooms_organization_id_room_type_id_fkey"; columns: ["organization_id","room_type_id"]; isOneToOne: false; referencedRelation: "room_types"; referencedColumns: ["organization_id","id"] },
         ];
       };
+      rule_acknowledgements: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          rule_id: string;
+          resident_id: string;
+          acknowledged_by: string;
+          acknowledged_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          rule_id: string;
+          resident_id: string;
+          acknowledged_by: string;
+          acknowledged_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          rule_id?: string;
+          resident_id?: string;
+          acknowledged_by?: string;
+          acknowledged_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "rule_acknowledgements_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "rule_acknowledgements_rule_id_fkey"; columns: ["rule_id"]; isOneToOne: false; referencedRelation: "hostel_rules"; referencedColumns: ["id"] },
+          { foreignKeyName: "rule_acknowledgements_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "rule_acknowledgements_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      rule_violations: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          rule_id: string | null;
+          violation_number: string;
+          title: string;
+          description: string;
+          severity: Database["public"]["Enums"]["violation_severity"];
+          status: Database["public"]["Enums"]["violation_status"];
+          occurred_at: string;
+          reported_by: string | null;
+          is_repeat_offense: boolean;
+          repeat_count: number;
+          guardian_alerted_at: string | null;
+          escalated_to_warden_at: string | null;
+          escalated_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          resident_id: string;
+          rule_id?: string | null;
+          violation_number: string;
+          title: string;
+          description: string;
+          severity?: Database["public"]["Enums"]["violation_severity"];
+          status?: Database["public"]["Enums"]["violation_status"];
+          occurred_at?: string;
+          reported_by?: string | null;
+          is_repeat_offense?: boolean;
+          repeat_count?: number;
+          guardian_alerted_at?: string | null;
+          escalated_to_warden_at?: string | null;
+          escalated_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          resident_id?: string;
+          rule_id?: string | null;
+          violation_number?: string;
+          title?: string;
+          description?: string;
+          severity?: Database["public"]["Enums"]["violation_severity"];
+          status?: Database["public"]["Enums"]["violation_status"];
+          occurred_at?: string;
+          reported_by?: string | null;
+          is_repeat_offense?: boolean;
+          repeat_count?: number;
+          guardian_alerted_at?: string | null;
+          escalated_to_warden_at?: string | null;
+          escalated_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "rule_violations_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "rule_violations_rule_id_fkey"; columns: ["rule_id"]; isOneToOne: false; referencedRelation: "hostel_rules"; referencedColumns: ["id"] },
+          { foreignKeyName: "rule_violations_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "rule_violations_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
       security_deposits: {
         Row: {
           id: string;
@@ -2376,6 +4125,119 @@ export type Database = {
           { foreignKeyName: "security_deposits_allocation_id_fkey"; columns: ["allocation_id"]; isOneToOne: false; referencedRelation: "bed_allocations"; referencedColumns: ["id"] },
           { foreignKeyName: "security_deposits_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
           { foreignKeyName: "security_deposits_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      staff_profiles: {
+        Row: {
+          id: string;
+          organization_id: string;
+          member_id: string | null;
+          hostel_id: string | null;
+          employee_code: string;
+          full_name: string;
+          designation: string;
+          department: Database["public"]["Enums"]["staff_department"];
+          phone: string | null;
+          emergency_contact: string | null;
+          joined_on: string;
+          shift_preference: Database["public"]["Enums"]["shift_name"];
+          is_active: boolean;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          member_id?: string | null;
+          hostel_id?: string | null;
+          employee_code?: string;
+          full_name: string;
+          designation: string;
+          department?: Database["public"]["Enums"]["staff_department"];
+          phone?: string | null;
+          emergency_contact?: string | null;
+          joined_on?: string;
+          shift_preference?: Database["public"]["Enums"]["shift_name"];
+          is_active?: boolean;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          member_id?: string | null;
+          hostel_id?: string | null;
+          employee_code?: string;
+          full_name?: string;
+          designation?: string;
+          department?: Database["public"]["Enums"]["staff_department"];
+          phone?: string | null;
+          emergency_contact?: string | null;
+          joined_on?: string;
+          shift_preference?: Database["public"]["Enums"]["shift_name"];
+          is_active?: boolean;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "staff_profiles_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "staff_profiles_member_id_fkey"; columns: ["member_id"]; isOneToOne: true; referencedRelation: "organization_members"; referencedColumns: ["id"] },
+          { foreignKeyName: "staff_profiles_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      staff_shifts: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          staff_id: string;
+          shift_date: string;
+          shift_name: Database["public"]["Enums"]["shift_name"];
+          start_time: string;
+          end_time: string;
+          attendance_status: Database["public"]["Enums"]["shift_attendance_status"];
+          notes: string | null;
+          created_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          staff_id: string;
+          shift_date?: string;
+          shift_name?: Database["public"]["Enums"]["shift_name"];
+          start_time?: string;
+          end_time?: string;
+          attendance_status?: Database["public"]["Enums"]["shift_attendance_status"];
+          notes?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          staff_id?: string;
+          shift_date?: string;
+          shift_name?: Database["public"]["Enums"]["shift_name"];
+          start_time?: string;
+          end_time?: string;
+          attendance_status?: Database["public"]["Enums"]["shift_attendance_status"];
+          notes?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "staff_shifts_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "staff_shifts_staff_id_fkey"; columns: ["staff_id"]; isOneToOne: false; referencedRelation: "staff_profiles"; referencedColumns: ["id"] },
+          { foreignKeyName: "staff_shifts_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
         ];
       };
       subscriptions: {
@@ -2473,6 +4335,203 @@ export type Database = {
           { foreignKeyName: "tax_rates_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
         ];
       };
+      violation_evidence: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          violation_id: string;
+          resident_id: string;
+          storage_path: string;
+          file_name: string | null;
+          mime_type: string | null;
+          size_bytes: number | null;
+          caption: string | null;
+          uploaded_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          violation_id: string;
+          resident_id: string;
+          storage_path: string;
+          file_name?: string | null;
+          mime_type?: string | null;
+          size_bytes?: number | null;
+          caption?: string | null;
+          uploaded_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          violation_id?: string;
+          resident_id?: string;
+          storage_path?: string;
+          file_name?: string | null;
+          mime_type?: string | null;
+          size_bytes?: number | null;
+          caption?: string | null;
+          uploaded_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "violation_evidence_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "violation_evidence_violation_id_fkey"; columns: ["violation_id"]; isOneToOne: false; referencedRelation: "rule_violations"; referencedColumns: ["id"] },
+          { foreignKeyName: "violation_evidence_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "violation_evidence_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      violation_history: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          violation_id: string;
+          from_status: Database["public"]["Enums"]["violation_status"] | null;
+          to_status: Database["public"]["Enums"]["violation_status"];
+          event_summary: string;
+          actor_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          violation_id: string;
+          from_status?: Database["public"]["Enums"]["violation_status"] | null;
+          to_status: Database["public"]["Enums"]["violation_status"];
+          event_summary: string;
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          violation_id?: string;
+          from_status?: Database["public"]["Enums"]["violation_status"] | null;
+          to_status?: Database["public"]["Enums"]["violation_status"];
+          event_summary?: string;
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "violation_history_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "violation_history_violation_id_fkey"; columns: ["violation_id"]; isOneToOne: false; referencedRelation: "rule_violations"; referencedColumns: ["id"] },
+          { foreignKeyName: "violation_history_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      visitor_logs: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          visitor_id: string;
+          resident_id: string | null;
+          pass_code: string;
+          purpose: string;
+          status: Database["public"]["Enums"]["visitor_log_status"];
+          entry_time: string;
+          exit_time: string | null;
+          approved_by: string | null;
+          recorded_by: string | null;
+          remarks: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          visitor_id: string;
+          resident_id?: string | null;
+          pass_code: string;
+          purpose: string;
+          status?: Database["public"]["Enums"]["visitor_log_status"];
+          entry_time?: string;
+          exit_time?: string | null;
+          approved_by?: string | null;
+          recorded_by?: string | null;
+          remarks?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          visitor_id?: string;
+          resident_id?: string | null;
+          pass_code?: string;
+          purpose?: string;
+          status?: Database["public"]["Enums"]["visitor_log_status"];
+          entry_time?: string;
+          exit_time?: string | null;
+          approved_by?: string | null;
+          recorded_by?: string | null;
+          remarks?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "visitor_logs_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "visitor_logs_visitor_id_fkey"; columns: ["visitor_id"]; isOneToOne: false; referencedRelation: "visitors"; referencedColumns: ["id"] },
+          { foreignKeyName: "visitor_logs_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+          { foreignKeyName: "visitor_logs_organization_id_resident_id_fkey"; columns: ["organization_id","resident_id"]; isOneToOne: false; referencedRelation: "residents"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
+      visitors: {
+        Row: {
+          id: string;
+          organization_id: string;
+          hostel_id: string;
+          full_name: string;
+          phone: string;
+          id_type: Database["public"]["Enums"]["id_document_type"] | null;
+          id_number_masked: string | null;
+          photo_path: string | null;
+          company_or_relation: string | null;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          organization_id: string;
+          hostel_id: string;
+          full_name: string;
+          phone: string;
+          id_type?: Database["public"]["Enums"]["id_document_type"] | null;
+          id_number_masked?: string | null;
+          photo_path?: string | null;
+          company_or_relation?: string | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          organization_id?: string;
+          hostel_id?: string;
+          full_name?: string;
+          phone?: string;
+          id_type?: Database["public"]["Enums"]["id_document_type"] | null;
+          id_number_masked?: string | null;
+          photo_path?: string | null;
+          company_or_relation?: string | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: "visitors_organization_id_fkey"; columns: ["organization_id"]; isOneToOne: false; referencedRelation: "organizations"; referencedColumns: ["id"] },
+          { foreignKeyName: "visitors_organization_id_hostel_id_fkey"; columns: ["organization_id","hostel_id"]; isOneToOne: false; referencedRelation: "hostels"; referencedColumns: ["organization_id","id"] },
+        ];
+      };
     };
     Views: { [_ in never]: never };
     Functions: {
@@ -2480,19 +4539,39 @@ export type Database = {
         Args: { p_token: string };
         Returns: string;
       };
+      acknowledge_hostel_rule: {
+        Args: { p_rule_id: string; p_resident_id?: string };
+        Returns: string;
+      };
       allocate_bed: {
         Args: { p_bed_id: string; p_resident_id: string; p_start_date?: string; p_monthly_rent?: number; p_security_deposit?: number; p_notes?: string; p_reservation_id?: string };
         Returns: string;
+      };
+      appeal_disciplinary_action: {
+        Args: { p_action_id: string; p_appeal_notes: string };
+        Returns: undefined;
       };
       apply_late_fee: {
         Args: { p_invoice_id: string; p_amount: number; p_reason?: string };
         Returns: string;
       };
+      assign_maintenance_request: {
+        Args: { p_request_id: string; p_assigned_to: string; p_notes?: string };
+        Returns: undefined;
+      };
       assign_member_role: {
         Args: { p_member_id: string; p_role_key: string; p_hostel_id?: string };
         Returns: string;
       };
+      bill_disciplinary_fine: {
+        Args: { p_action_id: string };
+        Returns: string;
+      };
       can_access_media: {
+        Args: { p_name: string; p_write: boolean };
+        Returns: boolean;
+      };
+      can_access_operations_file: {
         Args: { p_name: string; p_write: boolean };
         Returns: boolean;
       };
@@ -2500,12 +4579,24 @@ export type Database = {
         Args: { p_name: string; p_write: boolean };
         Returns: boolean;
       };
+      can_view_branch_leave: {
+        Args: { p_org: string; p_hostel: string };
+        Returns: boolean;
+      };
       can_view_guardian: {
         Args: { p_guardian: string };
         Returns: boolean;
       };
+      can_view_hostel_rule: {
+        Args: { p_org: string; p_hostel: string };
+        Returns: boolean;
+      };
       can_view_invoice: {
         Args: { p_invoice: string };
+        Returns: boolean;
+      };
+      can_view_kitchen: {
+        Args: { p_org: string; p_hostel: string };
         Returns: boolean;
       };
       can_view_payment: {
@@ -2520,6 +4611,10 @@ export type Database = {
         Args: { p_invoice_id: string; p_reason: string };
         Returns: undefined;
       };
+      cancel_leave_request: {
+        Args: { p_leave_request_id: string; p_reason?: string };
+        Returns: Json;
+      };
       cancel_reservation: {
         Args: { p_reservation_id: string; p_reason?: string };
         Returns: undefined;
@@ -2527,6 +4622,18 @@ export type Database = {
       change_subscription_plan: {
         Args: { p_org: string; p_plan_code: string; p_cycle?: Database["public"]["Enums"]["billing_cycle"] };
         Returns: string;
+      };
+      checkout_visitor: {
+        Args: { p_visitor_log_id: string; p_remarks?: string };
+        Returns: undefined;
+      };
+      complete_disciplinary_action: {
+        Args: { p_action_id: string; p_status: string; p_notes?: string };
+        Returns: undefined;
+      };
+      correct_resident_presence: {
+        Args: { p_resident_id: string; p_new_status: Database["public"]["Enums"]["presence_status"]; p_reason: string; p_corrected_time?: string };
+        Returns: Json;
       };
       create_invitation: {
         Args: { p_org: string; p_email: string; p_role_key: string; p_hostel_id?: string };
@@ -2540,9 +4647,25 @@ export type Database = {
         Args: { p_name: string; p_slug: string; p_plan_code?: string; p_is_demo?: boolean };
         Returns: string;
       };
+      create_razorpay_order: {
+        Args: { p_org: string; p_purpose: Database["public"]["Enums"]["payment_order_purpose"]; p_invoice_id?: string; p_plan_code?: string; p_billing_cycle?: Database["public"]["Enums"]["billing_cycle"] };
+        Returns: Json;
+      };
       create_room_change_request: {
         Args: { p_allocation_id: string; p_reason: string; p_preferred_room_id?: string };
         Returns: string;
+      };
+      decide_disciplinary_appeal: {
+        Args: { p_action_id: string; p_decision: string; p_notes?: string };
+        Returns: undefined;
+      };
+      decide_leave_guardian: {
+        Args: { p_leave_request_id: string; p_decision: Database["public"]["Enums"]["approval_decision"]; p_remarks?: string; p_approve_outside_timings?: boolean };
+        Returns: Json;
+      };
+      decide_leave_warden: {
+        Args: { p_leave_request_id: string; p_decision: Database["public"]["Enums"]["approval_decision"]; p_remarks?: string };
+        Returns: Json;
       };
       decide_room_change_request: {
         Args: { p_request_id: string; p_approve: boolean; p_new_bed_id?: string; p_note?: string };
@@ -2550,6 +4673,10 @@ export type Database = {
       };
       end_allocation: {
         Args: { p_allocation_id: string; p_end_date?: string; p_reason?: string; p_mark_left?: boolean };
+        Returns: undefined;
+      };
+      escalate_violation: {
+        Args: { p_violation_id: string; p_notes?: string; p_alert_guardian?: boolean };
         Returns: undefined;
       };
       finance_permission: {
@@ -2560,12 +4687,28 @@ export type Database = {
         Args: { p_org: string; p_month?: string; p_hostel_id?: string; p_issue?: boolean };
         Returns: Json;
       };
+      get_attendance_summary: {
+        Args: { p_org: string; p_hostel_id?: string };
+        Returns: Json;
+      };
+      get_compliance_summary: {
+        Args: { p_org: string; p_hostel_id?: string };
+        Returns: Json;
+      };
       get_defaulters: {
         Args: { p_org: string; p_hostel_id?: string };
         Returns: Json;
       };
       get_finance_summary: {
         Args: { p_org: string; p_hostel_id?: string };
+        Returns: Json;
+      };
+      get_guardian_attendance_leave: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
+      get_guardian_compliance: {
+        Args: Record<PropertyKey, never>;
         Returns: Json;
       };
       get_guardian_finance: {
@@ -2588,12 +4731,28 @@ export type Database = {
         Args: { p_org: string };
         Returns: Json;
       };
+      get_operations_summary: {
+        Args: { p_org: string; p_hostel_id?: string };
+        Returns: Json;
+      };
       get_org_overview: {
         Args: { p_org: string };
         Returns: Json;
       };
       get_portal_access: {
         Args: { p_resident_id: string };
+        Returns: Json;
+      };
+      get_report_dataset: {
+        Args: { p_org: string; p_report_key: string; p_hostel_id?: string; p_start_date?: string; p_end_date?: string };
+        Returns: Json;
+      };
+      get_resident_attendance_leave: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
+      get_resident_compliance: {
+        Args: Record<PropertyKey, never>;
         Returns: Json;
       };
       get_resident_directory: {
@@ -2604,8 +4763,16 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: Json;
       };
+      get_resident_operations: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
       get_resident_portal: {
         Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
+      global_search: {
+        Args: { p_org: string; p_query: string };
         Returns: Json;
       };
       has_hostel_access: {
@@ -2648,6 +4815,10 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: boolean;
       };
+      issue_disciplinary_action: {
+        Args: { p_violation_id: string; p_action_type: Database["public"]["Enums"]["disciplinary_action_type"]; p_summary: string; p_fine_amount?: number; p_effective_from?: string; p_effective_until?: string; p_alert_guardian?: boolean };
+        Returns: Json;
+      };
       issue_invoice: {
         Args: { p_invoice_id: string };
         Returns: string;
@@ -2655,6 +4826,14 @@ export type Database = {
       link_guardian: {
         Args: { p_resident_id: string; p_guardian_id: string; p_relationship: string; p_is_primary?: boolean; p_can_approve_leave?: boolean; p_receives_alerts?: boolean };
         Returns: undefined;
+      };
+      mark_meal_attendance: {
+        Args: { p_org: string; p_resident_id: string; p_meal_date: string; p_meal_slot: Database["public"]["Enums"]["meal_slot"]; p_attended?: boolean };
+        Returns: string;
+      };
+      mark_notifications_read: {
+        Args: { p_ids?: string[] };
+        Returns: number;
       };
       open_security_deposit: {
         Args: { p_resident_id: string; p_amount: number };
@@ -2676,17 +4855,37 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: Json;
       };
+      platform_set_default_theme: {
+        Args: { p_theme_key: string; p_apply_to_all?: boolean };
+        Returns: Json;
+      };
       platform_set_organization_status: {
         Args: { p_org: string; p_status: Database["public"]["Enums"]["organization_status"]; p_reason?: string };
         Returns: undefined;
+      };
+      platform_set_organization_theme: {
+        Args: { p_org: string; p_theme_key: string };
+        Returns: undefined;
+      };
+      record_attendance: {
+        Args: { p_org: string; p_resident_id: string; p_event_type: Database["public"]["Enums"]["attendance_event_type"]; p_method?: Database["public"]["Enums"]["attendance_recording_method"]; p_device_id?: string; p_remarks?: string };
+        Returns: Json;
       };
       record_deposit_payment: {
         Args: { p_deposit_id: string; p_amount: number; p_method: Database["public"]["Enums"]["payment_method"]; p_paid_on?: string; p_reference?: string; p_notes?: string; p_idempotency_key?: string };
         Returns: Json;
       };
+      record_inventory_transaction: {
+        Args: { p_item_id: string; p_txn_type: Database["public"]["Enums"]["inventory_txn_type"]; p_quantity: number; p_unit_cost?: number; p_reference?: string; p_notes?: string; p_record_food_expense?: boolean };
+        Returns: Json;
+      };
       record_invoice_reminder: {
         Args: { p_invoice_id: string; p_channel: string; p_note?: string };
         Returns: undefined;
+      };
+      record_notification_delivery: {
+        Args: { p_log_id: string; p_success: boolean; p_error?: string; p_provider_message_id?: string };
+        Returns: Json;
       };
       record_payment: {
         Args: { p_resident_id: string; p_amount: number; p_method: Database["public"]["Enums"]["payment_method"]; p_paid_on?: string; p_reference?: string; p_notes?: string; p_invoice_ids?: string[]; p_idempotency_key?: string };
@@ -2700,6 +4899,18 @@ export type Database = {
         Args: { p_org: string; p_hostel_id: string; p_profile: Json; p_guardian?: Json; p_emergency_contacts?: Json; p_bed_id?: string; p_start_date?: string; p_monthly_rent?: number; p_security_deposit?: number; p_agreement?: Json };
         Returns: Json;
       };
+      register_visitor_entry: {
+        Args: { p_org: string; p_hostel_id: string; p_full_name: string; p_phone: string; p_purpose: string; p_resident_id?: string; p_id_type?: Database["public"]["Enums"]["id_document_type"]; p_id_number_masked?: string; p_company_or_relation?: string; p_photo_path?: string; p_remarks?: string };
+        Returns: Json;
+      };
+      report_attendance_exception: {
+        Args: { p_org: string; p_resident_id: string; p_exception_type: Database["public"]["Enums"]["attendance_exception_type"]; p_severity?: Database["public"]["Enums"]["exception_severity"]; p_details?: string };
+        Returns: string;
+      };
+      report_rule_violation: {
+        Args: { p_org: string; p_resident_id: string; p_title: string; p_description: string; p_severity?: Database["public"]["Enums"]["violation_severity"]; p_rule_id?: string; p_occurred_at?: string; p_alert_guardian?: boolean };
+        Returns: Json;
+      };
       reserve_bed: {
         Args: { p_bed_id: string; p_reserved_until: string; p_resident_id?: string; p_guest_name?: string; p_guest_phone?: string; p_notes?: string };
         Returns: string;
@@ -2707,6 +4918,10 @@ export type Database = {
       resident_permission: {
         Args: { p_resident: string; p_permission: string };
         Returns: boolean;
+      };
+      resolve_attendance_exception: {
+        Args: { p_exception_id: string; p_status: Database["public"]["Enums"]["exception_status"]; p_notes?: string };
+        Returns: undefined;
       };
       revoke_invitation: {
         Args: { p_invitation_id: string };
@@ -2716,9 +4931,29 @@ export type Database = {
         Args: { p_member_role_id: string };
         Returns: undefined;
       };
+      revoke_outpass: {
+        Args: { p_outpass_id: string; p_reason: string };
+        Returns: undefined;
+      };
+      rotate_resident_qr: {
+        Args: { p_resident_id: string };
+        Returns: Json;
+      };
+      save_food_preference: {
+        Args: { p_resident_id: string; p_diet_type: Database["public"]["Enums"]["diet_type"]; p_allergies?: string; p_spice_level?: string; p_notes?: string };
+        Returns: undefined;
+      };
       save_guardian: {
         Args: { p_org: string; p_guardian_id: string; p_full_name: string; p_phone: string; p_email?: string; p_address?: string; p_occupation?: string };
         Returns: string;
+      };
+      scan_qr_gate: {
+        Args: { p_org: string; p_qr_token: string; p_action?: string; p_device_id?: string; p_remarks?: string };
+        Returns: Json;
+      };
+      seed_org_automation_rules: {
+        Args: { p_org: string };
+        Returns: undefined;
       };
       set_bed_status: {
         Args: { p_bed_id: string; p_status: Database["public"]["Enums"]["bed_status"]; p_reason?: string };
@@ -2744,6 +4979,18 @@ export type Database = {
         Args: { p_deposit_id: string; p_deduction?: number; p_deduction_notes?: string; p_adjust_dues?: boolean; p_refund_method?: Database["public"]["Enums"]["payment_method"]; p_refund_reference?: string };
         Returns: Json;
       };
+      submit_leave_request: {
+        Args: { p_resident_id: string; p_leave_type: Database["public"]["Enums"]["leave_type"]; p_reason: string; p_destination: string; p_departure_time: string; p_expected_return: string; p_contact_during_leave: string; p_supporting_doc_path?: string };
+        Returns: Json;
+      };
+      submit_maintenance_request: {
+        Args: { p_org: string; p_hostel_id: string; p_category: Database["public"]["Enums"]["maintenance_category"]; p_title: string; p_description: string; p_priority?: Database["public"]["Enums"]["maintenance_priority"]; p_resident_id?: string; p_room_id?: string; p_photo_path?: string };
+        Returns: Json;
+      };
+      submit_meal_feedback: {
+        Args: { p_resident_id: string; p_meal_date: string; p_meal_slot: Database["public"]["Enums"]["meal_slot"]; p_rating: number; p_comments?: string };
+        Returns: string;
+      };
       transfer_allocation: {
         Args: { p_allocation_id: string; p_new_bed_id: string; p_transfer_date?: string; p_reason?: string; p_monthly_rent?: number; p_security_deposit?: number };
         Returns: string;
@@ -2756,9 +5003,21 @@ export type Database = {
         Args: { p_invoice_id: string; p_items: Json; p_due_date: string; p_notes?: string };
         Returns: undefined;
       };
+      update_maintenance_work: {
+        Args: { p_request_id: string; p_new_status: Database["public"]["Enums"]["maintenance_status"]; p_notes: string; p_photo_path?: string };
+        Returns: undefined;
+      };
       update_organization_profile: {
         Args: { p_org: string; p_name: string; p_legal_name: string };
         Returns: undefined;
+      };
+      update_violation_status: {
+        Args: { p_violation_id: string; p_status: Database["public"]["Enums"]["violation_status"]; p_notes?: string; p_alert_guardian?: boolean };
+        Returns: undefined;
+      };
+      verify_razorpay_signature: {
+        Args: { p_order_id: string; p_payment_id: string; p_signature: string; p_secret: string };
+        Returns: boolean;
       };
       void_payment: {
         Args: { p_payment_id: string; p_reason: string };
@@ -2772,27 +5031,59 @@ export type Database = {
     Enums: {
       agreement_status: "draft" | "active" | "ended" | "cancelled";
       allocation_status: "active" | "ended";
+      announcement_audience: "all" | "residents" | "guardians" | "staff";
+      announcement_category: "general" | "maintenance" | "mess" | "compliance" | "emergency" | "event";
+      announcement_priority: "normal" | "important" | "emergency";
+      approval_decision: "approved" | "rejected";
+      approval_stage: "guardian" | "warden";
+      attendance_event_type: "check_in" | "check_out";
+      attendance_exception_type: "late_return" | "overdue_return" | "curfew_breach" | "invalid_transition" | "unapproved_exit" | "other";
+      attendance_recording_method: "qr_scan" | "manual" | "outpass_qr" | "system";
       bed_status: "available" | "reserved" | "occupied" | "blocked" | "maintenance";
       billing_cycle: "monthly" | "yearly";
       deposit_status: "pending" | "held" | "settled";
+      diet_type: "veg" | "non_veg" | "eggetarian" | "vegan" | "jain";
+      disciplinary_action_type: "verbal_warning" | "written_warning" | "fine" | "community_service" | "curfew_restriction" | "parent_meeting" | "suspension" | "expulsion" | "other";
+      disciplinary_status: "active" | "appealed" | "upheld" | "overturned" | "completed" | "waived";
+      entry_exit_device_type: "qr_scanner" | "kiosk" | "manual_desk" | "biometric";
       escalation_level: "none" | "accountant" | "admin";
+      exception_severity: "info" | "warning" | "critical";
+      exception_status: "open" | "acknowledged" | "resolved";
       facility_category: "common" | "safety" | "services";
       fee_kind: "rent" | "electricity" | "water" | "food" | "laundry" | "maintenance" | "misc" | "late_fee" | "discount";
+      fine_billing_status: "none" | "pending" | "billed" | "paid" | "waived";
+      food_expense_category: "groceries" | "vegetables" | "dairy" | "gas_fuel" | "catering" | "utensils" | "other";
       gender: "male" | "female" | "other";
       hostel_status: "active" | "under_setup" | "inactive";
       hostel_type: "boys" | "girls" | "co_living" | "working_professionals" | "other";
       id_document_type: "aadhaar" | "passport" | "driving_licence" | "voter_id" | "pan" | "other";
       inspection_result: "pass" | "minor_issues" | "fail";
+      inventory_category: "grains" | "vegetables" | "dairy" | "spices" | "beverages" | "cleaning" | "packaging" | "other";
+      inventory_txn_type: "stock_in" | "stock_out" | "adjustment" | "waste";
       invitation_status: "pending" | "accepted" | "revoked" | "expired";
       invoice_kind: "monthly" | "one_time";
       invoice_status: "draft" | "issued" | "partially_paid" | "paid" | "overdue" | "cancelled";
       late_fee_type: "none" | "fixed" | "percent";
+      leave_status: "pending_guardian" | "pending_warden" | "approved" | "rejected" | "cancelled" | "completed" | "overdue_return";
+      leave_type: "home_visit" | "medical" | "academic" | "personal" | "emergency" | "overnight" | "other";
+      maintenance_category: "electrical" | "plumbing" | "furniture" | "cleaning" | "internet" | "ac" | "washroom" | "other";
+      maintenance_priority: "low" | "medium" | "high" | "urgent";
+      maintenance_status: "open" | "assigned" | "in_progress" | "resolved" | "closed" | "cancelled";
+      meal_slot: "breakfast" | "lunch" | "snacks" | "dinner";
+      meal_subscription_status: "active" | "paused" | "cancelled";
       member_status: "active" | "disabled";
+      notification_category: "rent" | "leave" | "attendance" | "compliance" | "maintenance" | "kitchen" | "subscription" | "system";
+      notification_channel: "in_app" | "email" | "sms" | "whatsapp";
+      notification_delivery_status: "queued" | "sent" | "retrying" | "failed" | "cancelled";
       occupation_type: "student" | "working" | "other";
       organization_status: "active" | "suspended" | "cancelled";
+      outpass_status: "active" | "used_exit" | "completed" | "expired" | "revoked";
       payment_method: "cash" | "upi" | "bank_transfer" | "card" | "cheque" | "razorpay" | "deposit_adjustment";
+      payment_order_purpose: "invoice" | "subscription";
+      payment_order_status: "created" | "authorized" | "captured" | "failed" | "refunded";
       payment_purpose: "invoice" | "deposit";
       payment_status: "completed" | "voided";
+      presence_status: "inside" | "outside";
       reservation_status: "active" | "converted" | "cancelled" | "expired";
       resident_document_type: "id_proof" | "address_proof" | "photo" | "institution_id" | "agreement" | "police_verification" | "medical" | "other";
       resident_status: "active" | "inactive" | "left";
@@ -2800,8 +5091,15 @@ export type Database = {
       room_change_status: "pending" | "completed" | "rejected" | "cancelled";
       room_sharing: "single" | "double" | "triple" | "four" | "dormitory" | "private";
       room_status: "active" | "maintenance" | "inactive";
+      rule_category: "entry_exit" | "curfew" | "visitors" | "smoking" | "alcohol" | "noise" | "cleanliness" | "kitchen" | "food_timings" | "room_maintenance" | "guest_policy" | "other";
+      shift_attendance_status: "scheduled" | "present" | "absent" | "on_leave" | "completed";
+      shift_name: "morning" | "evening" | "night" | "general";
+      staff_department: "administration" | "warden" | "security" | "kitchen" | "maintenance" | "housekeeping" | "accounts" | "other";
       subscription_status: "trialing" | "active" | "past_due" | "cancelled" | "expired";
       verification_status: "unverified" | "verified" | "rejected";
+      violation_severity: "minor" | "moderate" | "major" | "critical";
+      violation_status: "reported" | "under_review" | "action_taken" | "appealed" | "dismissed" | "resolved";
+      visitor_log_status: "checked_in" | "checked_out" | "denied";
       washroom_type: "attached" | "common" | "shared";
     };
     CompositeTypes: { [_ in never]: never };

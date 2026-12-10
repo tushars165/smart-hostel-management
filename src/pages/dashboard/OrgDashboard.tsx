@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { BedDouble, Building2, CalendarClock, DoorOpen, MailPlus, Users, UsersRound } from "lucide-react";
+import { BedDouble, Building2, CalendarClock, DoorOpen, LayoutDashboard, MailPlus, Users, UsersRound } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -11,6 +11,9 @@ import { StatusBadge } from "@/components/common/StatusBadge";
 import { QueryError } from "@/components/common/States";
 import { BranchOccupancyCard } from "./BranchOccupancyCard";
 import { FinanceDashboardSection } from "@/pages/finance/FinanceSnapshot";
+import { AttendanceTrendsCard } from "./WardenSecurityDashboards";
+import { ComplianceChartCard } from "@/pages/compliance/ComplianceChartCard";
+import { OperationsOverviewStrip } from "./KitchenMaintenanceDashboards";
 import { useBranch } from "@/providers/BranchProvider";
 import { supabase } from "@/integrations/supabase/client";
 import { unwrap } from "@/lib/errors";
@@ -45,6 +48,7 @@ export default function OrgDashboard() {
   return (
     <>
       <PageHeader
+        icon={LayoutDashboard}
         title={firstName ? `Welcome, ${firstName}` : "Dashboard"}
         description={`Overview of ${org.name}`}
         actions={can("members.manage") && <Button asChild><Link to="/users?invite=1"><MailPlus className="size-4" />Invite staff</Link></Button>}
@@ -65,7 +69,12 @@ export default function OrgDashboard() {
         )}
       </div>
 
+      <OperationsOverviewStrip hostelId={hostel?.id ?? null} />
+
       {can("finance.view") && <FinanceDashboardSection hostelId={hostel?.id ?? null} />}
+
+      {can("attendance.view") && <AttendanceTrendsCard hostelId={hostel?.id ?? null} className="mt-6" />}
+      {(can("violations.view") || can("discipline.manage")) && <ComplianceChartCard hostelId={hostel?.id ?? null} className="mt-6" />}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         <BranchOccupancyCard orgId={org.id} className="lg:col-span-2" />

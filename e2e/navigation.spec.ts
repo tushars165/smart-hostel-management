@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("app shell", () => {
-  test("sidebar shows the live Phase 4 modules and marks later ones as Soon", async ({ page }) => {
+  test("sidebar shows all live modules across Phases 1–8", async ({ page }) => {
     await page.goto("/");
     const nav = page.locator("[data-sidebar=sidebar], aside").first();
     await expect(nav.getByRole("link", { name: "Residents" })).toBeVisible();
@@ -9,10 +9,16 @@ test.describe("app shell", () => {
     for (const name of ["Rent Management", "Invoices", "Payments", "Security Deposits", "Defaulter Management", "Expenses"]) {
       await expect(nav.getByRole("link", { name })).toBeVisible();
     }
-    await expect(nav.getByText(/Phase 4 of 8 is live/)).toBeVisible();
-    // Later modules are not links.
-    await expect(nav.getByRole("link", { name: "Attendance" })).toHaveCount(0);
-    await expect(nav.getByText("Attendance")).toBeVisible();
+    for (const name of [
+      "Attendance", "Live Inside / Outside", "Leave & Outpass", "Visitors",
+      "Hostel Rules", "Rule Violations", "Disciplinary Actions", "Announcements",
+      "Kitchen & Mess", "Food Menu", "Inventory", "Facilities & Amenities", "Maintenance", "Staff Management",
+      "Notifications", "Reports & Analytics",
+    ]) {
+      await expect(nav.getByRole("link", { name })).toBeVisible();
+    }
+    await expect(nav.getByText(/Multi-tenant hostel platform/)).toBeVisible();
+    await expect(nav.getByText("Soon")).toHaveCount(0);
   });
 
   test("the active page is highlighted and navigation works", async ({ page }) => {

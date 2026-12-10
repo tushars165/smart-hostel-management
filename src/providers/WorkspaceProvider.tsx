@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { unwrap } from "@/lib/errors";
 import type { MyContext, OrgMembership, RoleKey } from "@/lib/app-types";
+import { applySectorTheme, getSectorTheme, type SectorTheme } from "@/lib/themes";
 import { useAuth } from "./AuthProvider";
 
 // Only a UI preference (which org was open last) is remembered locally.
@@ -19,6 +20,7 @@ interface WorkspaceState {
   canAny: (permissions: string[]) => boolean;
   hasRole: (...roles: RoleKey[]) => boolean;
   isPlatformAdmin: boolean;
+  theme: SectorTheme;
   refresh: () => Promise<void>;
 }
 
@@ -38,10 +40,16 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const [orgId, setOrgId] = useState<string | null>(() => localStorage.getItem(LAST_ORG_KEY));
   const orgs = query.data?.organizations ?? [];
   const org = orgs.find((o) => o.id === orgId) ?? orgs[0] ?? null;
+  const activeThemeKey = org?.theme_key ?? query.data?.platform_theme_key ?? "corporate_pg";
+  const theme = useMemo(() => getSectorTheme(activeThemeKey), [activeThemeKey]);
 
   useEffect(() => {
     if (org && org.id !== orgId) setOrgId(org.id);
   }, [org, orgId]);
+
+  useEffect(() => {
+    applySectorTheme(activeThemeKey);
+  }, [activeThemeKey]);
 
   const switchOrg = useCallback(
     (id: string) => {
@@ -65,6 +73,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       canAny: (ps) => ps.some((p) => perms.has(p)),
       hasRole: (...roles) => !!org && active && org.roles.some((r) => roles.includes(r.key)),
       isPlatformAdmin: !!query.data?.is_platform_admin,
+      theme,
       refresh: async () => {
         await qc.invalidateQueries({ queryKey: ["my-context"] });
       },

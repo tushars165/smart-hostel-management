@@ -67,7 +67,7 @@ export function InviteDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             </div>
             <p className="flex gap-2 text-xs text-muted-foreground">
               <Info className="mt-0.5 size-3.5 shrink-0" />
-              Automatic invitation emails are part of the notifications module (phase 8). Until then, share this link yourself. It is shown only once.
+              Share this invitation link directly with the member if needed. It is shown only once and expires in 7 days.
             </p>
           </div>
         ) : (

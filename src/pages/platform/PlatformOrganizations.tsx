@@ -4,7 +4,6 @@ import { MoreHorizontal, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -18,6 +17,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { unwrap } from "@/lib/errors";
 import { fmtDate } from "@/lib/format";
 import { useActionMutation } from "@/hooks/use-rpc-mutation";
+import { getSectorTheme, SECTOR_THEMES, type SectorThemeKey } from "@/lib/themes";
 import type { Database } from "@/integrations/supabase/types";
 
 type SubStatus = Database["public"]["Enums"]["subscription_status"];
@@ -29,11 +29,13 @@ export default function PlatformOrganizations() {
   const [reason, setReason] = useState("");
   const [planOrg, setPlanOrg] = useState<Org | null>(null);
   const [plan, setPlan] = useState({ code: "", status: "active" as SubStatus, end: "" });
+  const [themeOrg, setThemeOrg] = useState<(Org & { theme_key?: string | null }) | null>(null);
+  const [selectedTheme, setSelectedTheme] = useState<SectorThemeKey>("corporate_pg");
 
   const orgs = useQuery({
     queryKey: ["platform", "organizations"],
     queryFn: async () => unwrap(await supabase.from("organizations")
-      .select("id, name, slug, status, status_reason, is_demo, created_at, subscriptions(status, trial_ends_at, current_period_end, plan:plans(name))")
+      .select("id, name, slug, status, status_reason, theme_key, created_at, subscriptions(status, trial_ends_at, current_period_end, plan:plans(name))")
       .order("created_at", { ascending: false })),
   });
   const plans = useQuery({
@@ -54,6 +56,10 @@ export default function PlatformOrganizations() {
     }),
     { success: "Subscription assigned", invalidate: keys, onSuccess: () => setPlanOrg(null) },
   );
+  const assignTheme = useActionMutation(
+    () => supabase.rpc("platform_set_organization_theme", { p_org: themeOrg!.id, p_theme_key: selectedTheme }),
+    { success: "Sector theme updated", invalidate: keys, onSuccess: () => setThemeOrg(null) },
+  );
 
   const q = search.trim().toLowerCase();
   const rows = (orgs.data ?? []).filter((o) => !q || o.name.toLowerCase().includes(q) || o.slug.includes(q));
@@ -69,15 +75,22 @@ export default function PlatformOrganizations() {
         <CardContent>
           {orgs.error ? <QueryError error={orgs.error} /> : orgs.isLoading ? <LoadingRows /> : (
             <Table>
-              <TableHeader><TableRow><TableHead>Organization</TableHead><TableHead>Status</TableHead><TableHead>Plan</TableHead><TableHead>Renews / ends</TableHead><TableHead>Created</TableHead><TableHead /></TableRow></TableHeader>
+              <TableHeader><TableRow><TableHead>Organization</TableHead><TableHead>Sector Theme</TableHead><TableHead>Status</TableHead><TableHead>Plan</TableHead><TableHead>Renews / ends</TableHead><TableHead>Created</TableHead><TableHead /></TableRow></TableHeader>
               <TableBody>
                 {rows.map((o) => {
                   const sub = o.subscriptions.find((s) => ["trialing", "active", "past_due"].includes(s.status));
+                  const th = getSectorTheme(o.theme_key);
                   return (
                     <TableRow key={o.id}>
                       <TableCell>
-                        <div className="font-medium">{o.name} {o.is_demo && <Badge variant="outline" className="ml-1 border-warning text-warning">Demo</Badge>}</div>
+                        <div className="font-medium">{o.name}</div>
                         <div className="text-xs text-muted-foreground">{o.slug}</div>
+                      </TableCell>
+                      <TableCell>
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium">
+                          <span className="size-2.5 rounded-full" style={{ backgroundColor: th.swatches.primary }} />
+                          {th.shortLabel}
+                        </span>
                       </TableCell>
                       <TableCell>
                         <StatusBadge status={o.status} />
@@ -91,6 +104,7 @@ export default function PlatformOrganizations() {
                           <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Organization actions"><MoreHorizontal className="size-4" /></Button></DropdownMenuTrigger>
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem onClick={() => { setPlanOrg(o); setPlan({ code: "", status: "active", end: "" }); }}>Assign plan…</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => { setThemeOrg(o); setSelectedTheme(getSectorTheme(o.theme_key).key); }}>Change theme…</DropdownMenuItem>
                             {o.status === "active" ? (
                               <DropdownMenuItem className="text-destructive" onClick={() => setSuspendOrg(o)}>Suspend…</DropdownMenuItem>
                             ) : (
@@ -152,6 +166,32 @@ export default function PlatformOrganizations() {
           <DialogFooter>
             <Button variant="outline" onClick={() => setPlanOrg(null)}>Cancel</Button>
             <Button disabled={!plan.code || assign.isPending} onClick={() => assign.mutate(undefined)}>Assign plan</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!themeOrg} onOpenChange={(o) => !o && setThemeOrg(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Sector theme for {themeOrg?.name}</DialogTitle>
+            <DialogDescription>Select the institutional or hospitality theme for this hostel organization.</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-2">
+            <Label>Sector Theme</Label>
+            <Select value={selectedTheme} onValueChange={(v) => setSelectedTheme(v as SectorThemeKey)}>
+              <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {SECTOR_THEMES.map((t) => (
+                  <SelectItem key={t.key} value={t.key}>
+                    {t.name} ({t.category})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setThemeOrg(null)}>Cancel</Button>
+            <Button disabled={assignTheme.isPending} onClick={() => assignTheme.mutate(undefined)}>Save theme</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

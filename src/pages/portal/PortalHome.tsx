@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { BadgeCheck, BedDouble, Building2, Clock, FileText, Phone, ShieldQuestion, UserRound, UsersRound } from "lucide-react";
+import { BadgeCheck, BedDouble, Building2, FileText, Phone, ShieldQuestion, UserRound, UsersRound } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -13,7 +13,10 @@ import { fmtDate, fmtMoney, initials } from "@/lib/format";
 import { docTypeLabel, VERIFICATION, type VerificationStatus } from "@/lib/resident-types";
 import { openSignedFile, useSignedUrl } from "@/hooks/use-resident-data";
 import { useOrg, useWorkspace } from "@/providers/WorkspaceProvider";
-import { GuardianRentLine, ResidentRentCard, useGuardianFinance } from "./PortalFinance";
+import { GuardianFinanceAlertsSection, GuardianRentLine, ResidentRentCard, useGuardianFinance } from "./PortalFinance";
+import { GuardianAttendanceLeaveSection, ResidentAttendanceLeaveSection } from "./PortalAttendanceLeave";
+import { GuardianComplianceSection, ResidentComplianceSection } from "./PortalCompliance";
+import { ResidentOperationsSection } from "./PortalOperations";
 
 interface Placement { room_number: string; bed_label: string; floor_name: string | null; start_date: string; monthly_rent: number; security_deposit: number }
 interface ResidentPortalEntry {
@@ -48,18 +51,12 @@ export default function PortalHome() {
       <div className="space-y-8">
         {hasRole("resident") && <ResidentPortal orgId={org.id} />}
         {hasRole("guardian") && <GuardianPortal orgId={org.id} />}
-        <Card>
-          <CardContent className="flex items-start gap-3 text-sm text-muted-foreground">
-            <Clock className="mt-0.5 size-4 shrink-0" />
-            Attendance and leave requests arrive in phase 5, and announcements in phase 6.
-          </CardContent>
-        </Card>
       </div>
     </>
   );
 }
 
-function ResidentPortal({ orgId }: { orgId: string }) {
+export function ResidentPortal({ orgId, onlyOverview = false }: { orgId: string; onlyOverview?: boolean }) {
   const q = useQuery({
     queryKey: ["portal", "resident"],
     queryFn: async () => unwrap(await supabase.rpc("get_resident_portal")) as unknown as ResidentPortalEntry[],
@@ -124,7 +121,14 @@ function ResidentPortal({ orgId }: { orgId: string }) {
         </CardContent>
       </Card>
 
-      <ResidentRentCard orgId={orgId} />
+      {!onlyOverview && (
+        <>
+          <ResidentRentCard orgId={orgId} />
+          <ResidentAttendanceLeaveSection orgId={orgId} />
+          <ResidentOperationsSection orgId={orgId} />
+          <ResidentComplianceSection orgId={orgId} />
+        </>
+      )}
 
       <Card className="lg:col-span-3">
         <CardHeader><CardTitle className="flex items-center gap-2"><FileText className="size-4" />Your documents</CardTitle><CardDescription>Uploaded by the hostel office. Ask them to add or replace a document.</CardDescription></CardHeader>
@@ -148,7 +152,7 @@ function ResidentPortal({ orgId }: { orgId: string }) {
   );
 }
 
-function GuardianPortal({ orgId }: { orgId: string }) {
+export function GuardianPortal({ orgId, onlyResidents = false }: { orgId: string; onlyResidents?: boolean }) {
   const q = useQuery({
     queryKey: ["portal", "guardian"],
     queryFn: async () => unwrap(await supabase.rpc("get_guardian_portal")) as unknown as GuardianPortalEntry[],
@@ -157,10 +161,10 @@ function GuardianPortal({ orgId }: { orgId: string }) {
   if (q.error) return <QueryError error={q.error} />;
   const g = q.data?.find((x) => x.organization.id === orgId);
   if (!g) return <EmptyState icon={UsersRound} title="No guardian record here" />;
-  return <GuardianResidents g={g} />;
+  return <GuardianResidents g={g} onlyResidents={onlyResidents} />;
 }
 
-function GuardianResidents({ g }: { g: GuardianPortalEntry }) {
+function GuardianResidents({ g, onlyResidents = false }: { g: GuardianPortalEntry; onlyResidents?: boolean }) {
   const finance = useGuardianFinance();
   const v = VERIFICATION[g.verification_status];
   const verified = g.verification_status === "verified";
@@ -201,6 +205,9 @@ function GuardianResidents({ g }: { g: GuardianPortalEntry }) {
           </Card>
         ))}
       </div>
+      {!onlyResidents && verified && <GuardianFinanceAlertsSection orgId={g.organization.id} />}
+      {!onlyResidents && verified && <GuardianAttendanceLeaveSection orgId={g.organization.id} />}
+      {!onlyResidents && verified && <GuardianComplianceSection orgId={g.organization.id} />}
     </section>
   );
 }

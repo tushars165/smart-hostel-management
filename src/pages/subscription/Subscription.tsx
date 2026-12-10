@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { Check, Info } from "lucide-react";
+import { Check, CreditCard, Info } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -15,6 +16,8 @@ import { daysUntil, fmtDate, fmtMoney } from "@/lib/format";
 import type { OrgOverview } from "@/lib/app-types";
 import { useActionMutation } from "@/hooks/use-rpc-mutation";
 import { useOrg, useWorkspace } from "@/providers/WorkspaceProvider";
+import { initiateRazorpayCheckout } from "@/lib/razorpay";
+import { errorMessage } from "@/lib/errors";
 import { cn } from "@/lib/utils";
 
 function UsageRow({ label, used, limit }: { label: string; used: number; limit: number | null }) {
@@ -29,7 +32,7 @@ function UsageRow({ label, used, limit }: { label: string; used: number; limit: 
 
 export default function Subscription() {
   const org = useOrg();
-  const { can } = useWorkspace();
+  const { can, context } = useWorkspace();
   const canManage = can("subscription.manage");
 
   const overview = useQuery({
@@ -125,11 +128,31 @@ export default function Subscription() {
                 </ul>
               </CardContent>
               {canManage && !current && (
-                <CardFooter>
-                  <ConfirmDialog title={`Switch to ${p.name}?`} confirmLabel="Switch plan"
-                    description={sub?.status === "trialing" ? "Your trial continues on the new plan until its original end date." : "The plan changes immediately."}
-                    onConfirm={() => change.mutate(p.code)}
-                    trigger={<Button variant="outline" className="w-full" disabled={change.isPending}>Switch to {p.name}</Button>} />
+                <CardFooter className="flex flex-col gap-2">
+                  {p.price_monthly && Number(p.price_monthly) > 0 ? (
+                    <Button
+                      className="w-full"
+                      onClick={() =>
+                        initiateRazorpayCheckout({
+                          organization_id: org.id,
+                          purpose: "subscription",
+                          plan_code: p.code,
+                          billing_cycle: "monthly",
+                          prefill: { name: context?.profile?.full_name, email: context?.profile?.email },
+                          description: `${p.name} Monthly Subscription`,
+                        })
+                          .then((r) => toast.success(r.message))
+                          .catch((e) => toast.error(errorMessage(e)))
+                      }
+                    >
+                      <CreditCard className="size-4" />Pay & upgrade ({fmtMoney(p.price_monthly, p.currency)})
+                    </Button>
+                  ) : (
+                    <ConfirmDialog title={`Switch to ${p.name}?`} confirmLabel="Switch plan"
+                      description={sub?.status === "trialing" ? "Your trial continues on the new plan until its original end date." : "The plan changes immediately."}
+                      onConfirm={() => change.mutate(p.code)}
+                      trigger={<Button variant="outline" className="w-full" disabled={change.isPending}>Switch to {p.name}</Button>} />
+                  )}
                 </CardFooter>
               )}
             </Card>
@@ -137,7 +160,7 @@ export default function Subscription() {
         })}
       </div>
       <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
-        <Info className="size-3.5" /> Online payment (Razorpay) arrives in phase 8. Until then, paid plan changes are handled by HostelHub support.
+        <Info className="size-3.5" /> Online subscription upgrades create verified Razorpay orders settled via webhook.
       </p>
 
       <Card className="mt-8">

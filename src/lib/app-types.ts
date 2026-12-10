@@ -1,4 +1,5 @@
 import type { Database } from "@/integrations/supabase/types";
+import type { SectorThemeKey } from "@/lib/themes";
 
 export type RoleKey =
   | "org_owner" | "org_admin" | "accountant" | "hostel_admin" | "warden"
@@ -21,7 +22,7 @@ export interface OrgMembership {
   slug: string;
   status: OrganizationStatus;
   status_reason: string | null;
-  is_demo: boolean;
+  theme_key?: SectorThemeKey;
   member_id: string;
   subscription_active: boolean;
   roles: RoleAssignment[];
@@ -31,6 +32,7 @@ export interface OrgMembership {
 export interface MyContext {
   user_id: string;
   is_platform_admin: boolean;
+  platform_theme_key?: SectorThemeKey;
   profile: Database["public"]["Tables"]["profiles"]["Row"] | null;
   organizations: OrgMembership[];
 }
@@ -65,7 +67,7 @@ export interface OrgOverview {
 
 export interface PlatformOverview {
   organizations: number;
-  demo_organizations: number;
+  active_subscriptions?: number;
   organizations_by_status: Record<string, number>;
   users: number;
   subscriptions_by_plan: { plan: string; status: string; count: number }[];

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { Ban, Building, FlaskConical, Users } from "lucide-react";
+import { Ban, Building, CheckCircle2, Users } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PageHeader } from "@/components/common/PageHeader";
@@ -24,10 +24,10 @@ export default function PlatformOverview() {
       {!d ? <LoadingRows rows={6} /> : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard label="Organizations" value={d.organizations} icon={Building} hint="Excluding demo tenants" />
+            <StatCard label="Organizations" value={d.organizations} icon={Building} />
+            <StatCard label="Active subscriptions" value={d.active_subscriptions ?? 0} icon={CheckCircle2} tone="success" />
             <StatCard label="Suspended" value={d.organizations_by_status.suspended ?? 0} icon={Ban} tone="danger" />
             <StatCard label="Users" value={d.users} icon={Users} />
-            <StatCard label="Demo organizations" value={d.demo_organizations} icon={FlaskConical} tone="warning" />
           </div>
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             <Card>

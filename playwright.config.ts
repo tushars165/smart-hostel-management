@@ -26,7 +26,7 @@ export default defineConfig({
     { name: "public", testMatch: /(auth|security)\.spec\.ts/ },
     {
       name: "staff",
-      testMatch: /(navigation|hostels|residents|guardians|finance)\.spec\.ts/,
+      testMatch: /(navigation|hostels|residents|guardians|finance|attendance-leave|compliance|operations|system)\.spec\.ts/,
       dependencies: ["setup"],
       use: { storageState: "e2e/.auth/owner.json" },
     },

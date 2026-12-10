@@ -18,7 +18,8 @@ import { ESCALATION_LABEL, REMINDER_CHANNELS, methodLabel } from "@/lib/finance-
 import { useMoney, useResidentDirectory } from "@/hooks/use-finance-data";
 import { useBranchCan } from "@/hooks/use-hostel-data";
 import { useProfileNames } from "@/hooks/use-profiles";
-import { useOrg } from "@/providers/WorkspaceProvider";
+import { useOrg, useWorkspace } from "@/providers/WorkspaceProvider";
+import { initiateRazorpayCheckout } from "@/lib/razorpay";
 import { LateFeeDialog, ReasonDialog, RecordPaymentDialog, ReminderDialog, useRefreshOrg } from "./FinanceDialogs";
 
 export function useInvoice(id: string | undefined) {
@@ -37,6 +38,8 @@ export function useInvoice(id: string | undefined) {
 export default function InvoiceDetail() {
   const { id } = useParams();
   const refresh = useRefreshOrg();
+  const org = useOrg();
+  const { context } = useWorkspace();
   const money = useMoney();
   const q = useInvoice(id);
   const inv = q.data;
@@ -81,7 +84,24 @@ export default function InvoiceDetail() {
             <ConfirmDialog title="Issue this invoice?" description="It gets its invoice number, the resident can see it, and any credit they have is applied. Issued invoices can't be edited."
               confirmLabel="Issue" onConfirm={issue} trigger={<Button><Send className="size-4" />Issue</Button>} />
           )}
-          {open && branchCan("payments.record") && <Button onClick={() => setPay(true)}><CreditCard className="size-4" />Record payment</Button>}
+          {open && branchCan("payments.record") && (
+            <>
+              <Button variant="outline" onClick={() =>
+                initiateRazorpayCheckout({
+                  organization_id: org.id,
+                  purpose: "invoice",
+                  invoice_id: inv.id,
+                  prefill: { name: resident?.full_name ?? context?.profile?.full_name, email: resident?.email ?? context?.profile?.email },
+                  description: `HostelHub Invoice ${inv.invoice_number}`,
+                })
+                  .then((r) => toast.success(r.message))
+                  .catch((e) => toast.error(errorMessage(e)))
+              }>
+                Pay online (Razorpay)
+              </Button>
+              <Button onClick={() => setPay(true)}><CreditCard className="size-4" />Record payment</Button>
+            </>
+          )}
         </>} />
 
       <div className="grid gap-6 lg:grid-cols-3">
